@@ -236,6 +236,30 @@ export function ToolsShelf() {
   const count = TOOLS.filter((t) => t.category !== "Services").length
   return (
     <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+      <Rise className="sm:col-span-2 lg:col-span-4">
+        <a
+          href="/secret-santa"
+          className="group relative flex flex-col gap-4 overflow-hidden rounded-3xl bg-gradient-to-br from-red-600 via-red-700 to-emerald-800 p-6 text-white shadow-[0_24px_60px_-30px_rgba(185,28,28,0.7)] transition-transform hover:-translate-y-0.5 sm:flex-row sm:items-center sm:p-8"
+        >
+          <span aria-hidden className="pointer-events-none absolute -right-6 -top-8 select-none text-[9rem] leading-none opacity-20 transition-transform duration-500 group-hover:rotate-12">
+            🎁
+          </span>
+          <span aria-hidden className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-3xl ring-1 ring-white/25">
+            🎅
+          </span>
+          <span className="relative min-w-0 flex-1">
+            <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-red-100">New · Just in time for the holidays</span>
+            <span className="mt-1 block font-display text-3xl leading-tight sm:text-4xl">Secret Santa generator</span>
+            <span className="mt-1 block text-sm text-red-50/90 sm:text-base">
+              Add your group, hit draw, and everyone gets a private email saying who they&apos;re buying for.
+            </span>
+          </span>
+          <span className="relative inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-red-700">
+            Start a draw
+            <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </span>
+        </a>
+      </Rise>
       {order.map((cat, ci) => {
         const tools = TOOLS.filter((t) => t.category === cat)
         return (

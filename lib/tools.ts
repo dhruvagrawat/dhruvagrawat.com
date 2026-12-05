@@ -20,6 +20,7 @@ import {
   CloudSun,
   CreditCard,
   Fingerprint,
+  Gift,
   Globe2,
   Hash,
   KeyRound,
@@ -38,7 +39,7 @@ import { seoTitle } from "@/lib/seo"
    JSON-LD, the FAQ + "related tools" blocks, and the sitemap.
    ========================================================= */
 
-export type ToolCategory = "Live Data" | "Calculators" | "Developer" | "Utilities" | "Services"
+export type ToolCategory = "Fun" | "Live Data" | "Calculators" | "Developer" | "Utilities" | "Services"
 
 export interface ToolDef {
   slug: string
@@ -61,6 +62,7 @@ export interface ToolDef {
 }
 
 export const CATEGORY_INFO: Record<ToolCategory, string> = {
+  Fun: "Party games and festive helpers for friends, family and teams",
   "Live Data": "Real-time information pulled from the internet",
   Calculators: "Money, maths and everyday calculators — instant results, no sign-up",
   Developer: "Everyday developer utilities — everything runs in your browser",
@@ -68,9 +70,30 @@ export const CATEGORY_INFO: Record<ToolCategory, string> = {
   Services: "My service info and monitoring",
 }
 
-export const CATEGORY_ORDER: ToolCategory[] = ["Live Data", "Calculators", "Developer", "Utilities", "Services"]
+export const CATEGORY_ORDER: ToolCategory[] = ["Fun", "Live Data", "Calculators", "Developer", "Utilities", "Services"]
 
 export const TOOLS: ToolDef[] = [
+  /* ---------------- Fun ---------------- */
+  {
+    slug: "secret-santa",
+    label: "Secret Santa Generator",
+    title: "Secret Santa Generator — Free Draw by Email, No Sign-Up",
+    description:
+      "Run a Secret Santa in a minute: add names and emails, and everyone gets a festive email with who they're buying for. Fully random, nobody draws themselves, and even the organiser can't peek.",
+    blurb: "Draw names for your group and email everyone their giftee.",
+    keywords: ["secret santa generator", "secret santa email", "online secret santa", "secret santa draw", "gift exchange generator", "kris kringle"],
+    category: "Fun",
+    icon: Gift,
+    isNew: true,
+    faq: [
+      { q: "Can someone draw themselves?", a: "No. The draw is checked so nobody ever gets their own name, and every person gives exactly one gift and receives exactly one." },
+      { q: "Can the organiser see who got whom?", a: "No. The draw happens on the server and each pairing is only sent to the giver's inbox, so the organiser can play too without spoiling the surprise." },
+      { q: "Is it really random?", a: "Yes. It uses a cryptographically secure random shuffle and every valid draw is equally likely." },
+      { q: "Do you store the names or emails?", a: "No. They're used once to send the emails and then discarded. Nothing is saved." },
+      { q: "The email didn't arrive. What now?", a: "Ask them to check their spam or promotions folder. If it's not there, run the draw again: it makes a brand-new random draw and emails everyone again." },
+    ],
+  },
+
   /* ---------------- Live data ---------------- */
   {
     slug: "weather",
