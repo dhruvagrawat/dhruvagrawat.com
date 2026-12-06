@@ -121,7 +121,7 @@ export function santaEmail(input: DrawInput, giver: Participant, receiver: Parti
 <title>Your Secret Santa match for ${g}</title>
 </head>
 <body style="margin:0;padding:0;background:#14532d;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
-<div style="display:none;max-height:0;overflow:hidden;">🤫 Open in private: here's who you're buying a gift for in ${g}.</div>
+<div style="display:none;max-height:0;overflow:hidden;">Open this in private: here's who you're buying a gift for in ${g}.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#14532d;background-image:radial-gradient(circle at 20% 0%,#166534 0%,#14532d 45%,#052e16 100%);">
   <tr><td align="center" style="padding:32px 14px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;">
@@ -188,8 +188,8 @@ export function santaEmail(input: DrawInput, giver: Participant, receiver: Parti
 
       </td></tr>
       <tr><td align="center" style="padding:22px 10px 0;font-size:12px;line-height:1.6;color:#86efac;">
-        ${input.organiser ? `${esc(input.organiser)} added you to ${g}. ` : `You were added to ${g}. `}Made with the free
-        <a href="${SITE}/secret-santa" style="color:#ffffff;text-decoration:underline;">Secret Santa generator</a> on dhruvagrawat.com
+        ${input.organiser ? `${esc(input.organiser)} added you to ${g}. ` : `You were added to ${g}. `}The names were drawn with
+        <a href="${SITE}/secret-santa" style="color:#ffffff;text-decoration:underline;">dhruvagrawat.com/secret-santa</a>
       </td></tr>
     </table>
   </td></tr>
@@ -210,12 +210,12 @@ export function santaEmail(input: DrawInput, giver: Participant, receiver: Parti
     ``,
     `Shh... keep it a secret! Only you got this email. Not even the organiser knows who you drew.`,
     ``,
-    `Made with the free Secret Santa generator: ${SITE}/secret-santa`,
+    `The names were drawn with ${SITE}/secret-santa`,
   ]
     .filter((l, i, a) => l !== "" || a[i - 1] !== "")
     .join("\n")
 
-  return { subject: `🎁 Your Secret Santa match for ${input.group}`, html, text }
+  return { subject: `${giver.name}, your Secret Santa match for ${input.group}`, html, text }
 }
 
 /* ── Sending through Resend ────────────────────────────────────────────────── */
