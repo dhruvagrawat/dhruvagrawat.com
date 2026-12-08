@@ -5,6 +5,8 @@ import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "fr
 import { ArrowUpRight } from "lucide-react"
 import { DATA } from "@/data/resume"
 import { TOOLS } from "@/lib/tools"
+import { KIT, KIT_CATS } from "@/lib/kit/catalog"
+import { TOOL_COUNT_ROUND } from "@/lib/toolcount"
 import { Rise } from "./motion"
 
 /* ============ Work: a trail that draws itself as you scroll ============ */
@@ -233,7 +235,6 @@ export function SummitContact() {
 export function ToolsShelf() {
   const order = ["Calculators", "Developer", "Utilities", "Live Data"] as const
   const PER_CATEGORY = 5
-  const count = TOOLS.filter((t) => t.category !== "Services").length
   return (
     <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
       <Rise className="sm:col-span-2 lg:col-span-4">
@@ -293,12 +294,28 @@ export function ToolsShelf() {
           </Rise>
         )
       })}
+      <Rise delay={0.2} className="sm:col-span-2 lg:col-span-4">
+        <h3 className="mb-4 flex items-baseline justify-between border-b pb-3 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+          The browser toolkit
+          <span className="tracking-normal">{KIT.filter((t) => !t.href).length}</span>
+        </h3>
+        <ul className="flex flex-wrap gap-2">
+          {KIT_CATS.map((c) => (
+            <li key={c}>
+              <a href={`/tools?c=${encodeURIComponent(c)}`} className="inline-flex items-center gap-2 rounded-full border bg-card px-4 py-2 text-sm transition hover:border-primary/40 hover:text-primary">
+                {c}
+                <span className="font-mono text-[11px] text-muted-foreground">{KIT.filter((t) => t.cat === c).length}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Rise>
       <Rise delay={0.25} className="sm:col-span-2 lg:col-span-4">
         <a
           href="/tools"
           className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-transform hover:-translate-y-0.5"
         >
-          Browse all {count} tools
+          Browse all {TOOL_COUNT_ROUND} tools
           <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </a>
       </Rise>

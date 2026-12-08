@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react"
 import { DATA } from "@/data/resume"
 import { seoTitle } from "@/lib/seo"
 import { ABOUT_UPDATED, oneLiner, personSchema, yearsExperience } from "@/lib/person"
-import { TOOLS } from "@/lib/tools"
+import { TOOL_COUNT_ROUND } from "@/lib/toolcount"
 import { allBlogs } from "@/content/blogs"
 import { allArticles } from "@/content/articles"
 import { allRecipes } from "@/content/recipes"
@@ -204,7 +204,7 @@ export default function AboutPage() {
             <li>
               <h3 className="font-display text-2xl leading-tight">This website</h3>
               <p className="text-muted-foreground">
-                dhruvagrawat.com — a Next.js site with a blog, articles, recipes, a 3D travel globe, photography and {TOOLS.filter((t) => !t.noindex).length} free <Link href="/tools" className="text-primary underline-offset-4 hover:underline">browser tools</Link>.
+                dhruvagrawat.com — a Next.js site with a blog, articles, recipes, a 3D travel globe, photography and {TOOL_COUNT_ROUND} free <Link href="/tools" className="text-primary underline-offset-4 hover:underline">browser tools</Link>.
               </p>
             </li>
           </ul>

@@ -1,6 +1,7 @@
 export default `
 @Media media
 video-to-gif | Video to GIF | Turn a clip into a looping GIF with your choice of size, speed and colours.
+gif-maker-media | GIF Maker | Stitch photos or frames into an animated GIF. | /tools/gif-maker
 video-compress | Compress Video | Shrink a video by lowering its size, frame rate and bitrate.
 video-trim | Trim Video | Cut a video down to the part you want.
 video-crop | Crop Video | Reframe for Reels, Shorts, square posts or custom margins.

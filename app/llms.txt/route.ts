@@ -2,6 +2,7 @@ import { DATA } from "@/data/resume"
 import { oneLiner } from "@/lib/person"
 import { aboutMarkdown, markdownResponse } from "@/lib/llms"
 import { TOOLS } from "@/lib/tools"
+import { KIT, KIT_CATS, KIT_CAT_INFO, kitHref } from "@/lib/kit/catalog"
 import { allBlogs } from "@/content/blogs"
 import { allArticles } from "@/content/articles"
 import { allRecipes } from "@/content/recipes"
@@ -43,6 +44,9 @@ ${publishedPlaces.filter(isIndexable).map((p) => `- [${p.name}, ${p.country}](${
 
 ## Free tools (no sign-up, most run entirely in the browser)
 ${tools.map((t) => `- [${t.label}](${u}/${t.slug}): ${t.blurb}`).join("\n")}
+
+## Browser toolkit (${KIT.filter((t) => !t.href).length} tools, all run locally in the browser)
+${KIT_CATS.map((c) => `### ${c}\n${KIT_CAT_INFO[c]}.\n${KIT.filter((t) => t.cat === c && !t.href).map((t) => `- [${t.name}](${u}${kitHref(t)}): ${t.desc}`).join("\n")}`).join("\n\n")}
 
 ## Elsewhere
 ${socials.map((s) => `- ${s.name}: ${s.url}`).join("\n")}

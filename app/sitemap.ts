@@ -6,6 +6,7 @@ import { allRecipes } from "@/content/recipes"
 import { allMusic } from "@/content/music"
 import { allProjects } from "@/content/projects"
 import { TOOLS } from "@/lib/tools"
+import { KIT } from "@/lib/kit/catalog"
 import { isIndexable, publishedPlaces } from "@/content/travel/places"
 import { ABOUT_UPDATED } from "@/lib/person"
 
@@ -52,6 +53,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: t.category === "Developer" || t.category === "Utilities" ? 0.7 : 0.6,
   }))
 
+  // the browser toolkit (/tools/<slug>); entries that point at a standalone page are already listed above
+  const kitPages: MetadataRoute.Sitemap = KIT.filter((t) => !t.href).map((t) => ({
+    url: `${base}/tools/${t.slug}`,
+    lastModified: new Date(SITE_UPDATED),
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }))
+
   const travelPages: MetadataRoute.Sitemap = publishedPlaces
     .filter(isIndexable)
     .map((p) => ({ url: `${base}/travel/${p.slug}`, lastModified: new Date(p.updated), changeFrequency: "monthly", priority: 0.7 }))
@@ -86,5 +95,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // music pages are placeholders for now (noindex), so they stay out of the sitemap
   void musicPages
-  return [...staticPages, ...toolPages, ...travelPages, ...blogPages, ...articlePages, ...recipePages]
+  return [...staticPages, ...toolPages, ...kitPages, ...travelPages, ...blogPages, ...articlePages, ...recipePages]
 }

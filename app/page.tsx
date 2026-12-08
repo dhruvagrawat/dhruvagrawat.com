@@ -7,7 +7,7 @@ import { SummitHero } from "@/components/summit/hero"
 import { Kicker, Rise, SmoothScroll, WordsReveal, CurtainImage } from "@/components/summit/motion"
 import { TrailNav } from "@/components/summit/trail-nav"
 import { SummitContact, ToolsShelf, TrailGallery, WorkTrail } from "@/components/summit/sections"
-import { TOOLS } from "@/lib/tools"
+import { TOOL_COUNT_ROUND } from "@/lib/toolcount"
 import Link from "next/link"
 import { allBlogs } from "@/content/blogs"
 import { allArticles } from "@/content/articles"
@@ -189,8 +189,8 @@ export default function Page() {
         {/* ───────────── Supply tent · free tools ───────────── */}
         <Section id="tools" camp="Supply tent" label="Free tools" title="Small tools, free for everyone." italicLast>
           <p className="-mt-6 mb-12 max-w-2xl text-lg text-muted-foreground">
-            {TOOLS.filter((t) => t.category !== "Services").length} quick tools I built and use myself. They run in your browser:
-            no sign-up, no ads, and your data stays on your device.
+            {TOOL_COUNT_ROUND} tools I built and use myself, from PDF and image editors to invoices and dev utilities. They run in
+            your browser: no sign-up, no ads, and your files never leave your device.
           </p>
           <ToolsShelf />
         </Section>
