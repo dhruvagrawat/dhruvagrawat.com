@@ -70,6 +70,18 @@ export type MusicMeta = {
   date: string
 }
 
+/** Groups on /projects, shown in this order. */
+export const PROJECT_CATEGORIES = [
+  { id: "products", label: "Products", blurb: "Startups and apps I design, build and run." },
+  { id: "research", label: "Science & creative", blurb: "Simulations, visualizers and experiments in the browser." },
+  { id: "open-source", label: "Open source & forks", blurb: "Forks I extend and fixes merged upstream." },
+  { id: "tools", label: "Tools", blurb: "Small utilities that run in the browser." },
+  { id: "websites", label: "Websites", blurb: "My studio's site and this one." },
+  { id: "early", label: "Early work", blurb: "Hackathons and learning projects, 2023–2024." },
+] as const
+
+export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number]["id"]
+
 export type ProjectMeta = {
   /** URL: /projects/<slug> */
   slug: string
@@ -77,6 +89,13 @@ export type ProjectMeta = {
   /** one or two sentences, shown on cards and in search results */
   description: string
   technologies: string[]
+  /** which group it sits in on /projects */
+  category: ProjectCategory
+
+  /** the GitHub repo is private: the button still shows, marked with a lock */
+  repoPrivate?: boolean
+  /** this repo is a fork: credit the original */
+  forkOf?: { name: string; href: string }
 
   /** show on the home page (in list order) */
   featured?: boolean

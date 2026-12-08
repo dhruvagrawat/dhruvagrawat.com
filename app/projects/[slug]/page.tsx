@@ -7,7 +7,7 @@ import { DATA } from "@/data/resume"
 import { personRef } from "@/lib/person"
 import { allProjects, getProjectBySlug, projectExtras, projectYear } from "@/content/projects"
 import { Markdown } from "@/components/writing/markdown"
-import { ProjectMetaLine, TechList, accentStyle, projectLinks } from "@/components/project/project-ui"
+import { ForkNote, ProjectButtons, ProjectCover, ProjectMetaLine, TechList, accentStyle, categoryLabel } from "@/components/project/project-ui"
 
 export const dynamicParams = false
 
@@ -31,10 +31,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (!p) notFound()
 
   const Extra = projectExtras[p.slug] ? (await projectExtras[p.slug]()).default : null
-  const links = projectLinks(p)
   const i = allProjects.indexOf(p)
   const next = allProjects[(i + 1) % allProjects.length]
   const facts = [
+    ["Category", categoryLabel(p)],
     ["Role", p.role],
     ["Client", p.client],
     ["Year", projectYear(p)],
@@ -66,35 +66,17 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <h1 className="mt-4 text-5xl leading-[0.95] sm:text-7xl">{p.title}</h1>
         <p className="mt-6 max-w-2xl text-xl leading-relaxed text-muted-foreground">{p.description}</p>
 
-        {links.length > 0 && (
-          <div className="mt-8 flex flex-wrap gap-3">
-            {links.map((l, j) => (
-              <a
-                key={l.href}
-                href={l.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`group inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${
-                  j === 0
-                    ? "bg-[var(--accent-project)] text-white hover:opacity-90"
-                    : "border hover:bg-muted"
-                }`}
-              >
-                {l.label}
-                <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
-            ))}
+        {p.forkOf && (
+          <div className="mt-4">
+            <ForkNote p={p} />
           </div>
         )}
+        <div className="mt-8">
+          <ProjectButtons p={p} />
+        </div>
       </header>
 
-      {p.coverImage && (
-        <img
-          src={p.coverImage}
-          alt={`Screenshot of ${p.title}`}
-          className="mt-12 aspect-[16/9] w-full rounded-3xl border bg-muted object-cover shadow-[0_30px_80px_-40px_rgba(0,0,0,0.45)]"
-        />
-      )}
+      <ProjectCover p={p} eager className="mt-12 rounded-3xl border shadow-[0_30px_80px_-40px_rgba(0,0,0,0.45)]" />
 
       <div className="mt-14 grid gap-12 md:grid-cols-[1fr_15rem]">
         <div className="min-w-0 space-y-10">

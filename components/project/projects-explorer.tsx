@@ -1,0 +1,112 @@
+"use client"
+
+import { useMemo, useRef, useState } from "react"
+import { Search, X } from "lucide-react"
+import type { ProjectMeta } from "@/content/types"
+import { ProjectCard } from "./project-card"
+
+type Group = { id: string; label: string; blurb: string; projects: ProjectMeta[] }
+
+/** Category chips + search over every project. With no filter it shows each category as its own section. */
+export function ProjectsExplorer({ groups }: { groups: Group[] }) {
+  const [active, setActive] = useState<string>("all")
+  const [query, setQuery] = useState("")
+  const top = useRef<HTMLDivElement>(null)
+  /** pick a category; if the list is scrolled past, bring its start back into view */
+  const pick = (id: string) => {
+    setActive(id)
+    const el = top.current
+    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: "smooth", block: "start" })
+  }
+  const all = useMemo(() => groups.flatMap((g) => g.projects), [groups])
+
+  const q = query.trim().toLowerCase()
+  const matches = (p: ProjectMeta) =>
+    !q || [p.title, p.description, p.category, p.status ?? "", ...p.technologies].join(" ").toLowerCase().includes(q)
+
+  const sections =
+    active === "all" && !q
+      ? groups
+      : [
+          {
+            id: "results",
+            label: active === "all" ? "Results" : (groups.find((g) => g.id === active)?.label ?? ""),
+            blurb: active === "all" ? "" : (groups.find((g) => g.id === active)?.blurb ?? ""),
+            projects: (active === "all" ? all : (groups.find((g) => g.id === active)?.projects ?? [])).filter(matches),
+          },
+        ]
+
+  const chip = (id: string, label: string, count: number) => (
+    <button
+      key={id}
+      type="button"
+      onClick={() => pick(id)}
+      aria-pressed={active === id}
+      className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors ${
+        active === id ? "border-foreground bg-foreground text-background" : "bg-background/70 hover:bg-muted"
+      }`}
+    >
+      {label}
+      <span className={`font-mono text-[11px] ${active === id ? "opacity-70" : "text-muted-foreground"}`}>{count}</span>
+    </button>
+  )
+
+  return (
+    <div ref={top} className="scroll-mt-4">
+      <div className="sticky top-2 z-20 -mx-2 mb-12 rounded-3xl border bg-background/80 p-2 backdrop-blur-xl">
+        <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
+          <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] lg:pb-0" role="toolbar" aria-label="Filter projects">
+            {chip("all", "All", all.length)}
+            {groups.map((g) => chip(g.id, g.label, g.projects.length))}
+          </div>
+          <label className="relative flex items-center lg:ml-auto lg:w-60">
+            <Search className="pointer-events-none absolute left-3.5 size-4 text-muted-foreground" />
+            <span className="sr-only">Search projects</span>
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search: “Supabase”, “WebGL”…"
+              className="w-full rounded-full border bg-background py-2 pl-10 pr-9 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground/40 [&::-webkit-search-cancel-button]:hidden"
+            />
+            {query && (
+              <button type="button" onClick={() => setQuery("")} className="absolute right-3 text-muted-foreground hover:text-foreground" aria-label="Clear search">
+                <X className="size-4" />
+              </button>
+            )}
+          </label>
+        </div>
+      </div>
+
+      <div className="space-y-20">
+        {sections.map((s, si) => (
+          <section key={s.id} aria-labelledby={`cat-${s.id}`}>
+            <header className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b pb-4">
+              <div>
+                <h2 id={`cat-${s.id}`} className="font-display text-4xl leading-none sm:text-5xl">
+                  {s.label}
+                </h2>
+                {s.blurb && <p className="mt-3 text-muted-foreground">{s.blurb}</p>}
+              </div>
+              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+                {String(s.projects.length).padStart(2, "0")} {s.projects.length === 1 ? "project" : "projects"}
+              </span>
+            </header>
+
+            {s.projects.length === 0 ? (
+              <p className="text-muted-foreground">Nothing matches “{query}”. Try a technology like “Next.js” or “Python”.</p>
+            ) : (
+              <ul className="grid gap-6 md:grid-cols-2">
+                {s.projects.map((p, i) => (
+                  <li key={p.slug}>
+                    <ProjectCard p={p} eager={si === 0 && i < 2} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+      </div>
+    </div>
+  )
+}
