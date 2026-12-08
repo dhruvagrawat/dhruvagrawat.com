@@ -97,7 +97,7 @@ export type FileSpec = Base & {
   multi?: boolean
   /** let the user reorder files (merge tools) */
   ordered?: boolean
-  run: (files: File[], o: Vals) => Promise<Result>
+  run: (files: File[], o: Vals, progress: (p: number, msg?: string) => void) => Promise<Result>
   /** run again automatically when options change */
   live?: boolean
   button?: string

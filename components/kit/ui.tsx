@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { Check, Copy, Download, FileUp, GripVertical, X } from "lucide-react"
 import type { Choice, Opt, Result, Vals } from "@/lib/kit/types"
 import { cn } from "@/lib/utils"
@@ -281,6 +281,23 @@ export function fmtBytes(n: number) {
   return `${i ? n.toFixed(n < 10 ? 2 : 1) : n} ${u[i]}`
 }
 
+/** Inline player for audio/video results. */
+export function MediaPreview({ blob }: { blob: Blob }) {
+  const [url, setUrl] = useState("")
+  useEffect(() => {
+    if (!/^(audio|video)\//.test(blob.type)) return
+    const u = URL.createObjectURL(blob)
+    setUrl(u)
+    return () => URL.revokeObjectURL(u)
+  }, [blob])
+  if (!url) return null
+  return blob.type.startsWith("video/") ? (
+    <video src={url} controls playsInline className="mt-2 max-h-96 w-full rounded-lg bg-black" />
+  ) : (
+    <audio src={url} controls className="mt-2 w-full" />
+  )
+}
+
 export function ResultView({ r }: { r: Result }) {
   return (
     <div className="space-y-4">
@@ -332,9 +349,12 @@ export function ResultView({ r }: { r: Result }) {
       {r.downloads && r.downloads.length > 0 && (
         <ul className="space-y-1.5">
           {r.downloads.map((d) => (
-            <li key={d.name} className="flex items-center justify-between gap-3 rounded-xl border bg-background px-3 py-2 text-sm">
-              <span className="min-w-0 truncate">{d.name}</span>
-              <DownloadBtn blob={d.blob} name={d.name} label={`Download · ${fmtBytes(d.blob.size)}`} />
+            <li key={d.name} className="rounded-xl border bg-background px-3 py-2 text-sm">
+              <div className="flex items-center justify-between gap-3">
+                <span className="min-w-0 truncate">{d.name}</span>
+                <DownloadBtn blob={d.blob} name={d.name} label={`Download · ${fmtBytes(d.blob.size)}`} />
+              </div>
+              {r.downloads!.length <= 6 && <MediaPreview blob={d.blob} />}
             </li>
           ))}
           {r.downloads.length > 1 && (

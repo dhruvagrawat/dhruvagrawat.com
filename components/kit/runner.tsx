@@ -396,13 +396,15 @@ function FileTool({ s }: { s: FileSpec }) {
   const [r, setR] = useState<Result | null>(null)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState("")
+  const [prog, setProg] = useState<{ p: number; msg?: string } | null>(null)
 
   async function go(fs = files, v = vals) {
     if (!fs.length) return
     setBusy(true)
     setErr("")
+    setProg(null)
     try {
-      const res = await s.run(fs, v)
+      const res = await s.run(fs, v, (p, msg) => setProg({ p, msg }))
       setR((old) => {
         old?.images?.forEach((i) => URL.revokeObjectURL(i.url))
         return res
@@ -413,6 +415,7 @@ function FileTool({ s }: { s: FileSpec }) {
       setR(null)
     } finally {
       setBusy(false)
+      setProg(null)
     }
   }
 
@@ -448,6 +451,16 @@ function FileTool({ s }: { s: FileSpec }) {
         <p className="flex items-center gap-2 text-sm text-muted-foreground">
           <Loader2 className="size-4 animate-spin" /> Working…
         </p>
+      )}
+      {busy && prog && (
+        <div className="space-y-1.5">
+          <div className="h-2 overflow-hidden rounded-full bg-muted">
+            <div className="h-full rounded-full bg-primary transition-[width]" style={{ width: `${Math.round(Math.min(1, prog.p) * 100)}%` }} />
+          </div>
+          <p className="font-mono text-xs text-muted-foreground">
+            {Math.round(Math.min(1, prog.p) * 100)}% {prog.msg}
+          </p>
+        </div>
       )}
       {err && <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950/30 dark:text-red-300">{err}</p>}
       {r && (
