@@ -7,7 +7,8 @@ import { DATA } from "@/data/resume"
 import { personRef } from "@/lib/person"
 import { allProjects, getProjectBySlug, projectExtras, projectYear } from "@/content/projects"
 import { Markdown } from "@/components/writing/markdown"
-import { ForkNote, ProjectButtons, ProjectCover, ProjectMetaLine, TechList, accentStyle, categoryLabel } from "@/components/project/project-ui"
+import { LoopVideo, ProjectMedia } from "@/components/project/project-media"
+import { ForkNote, ProjectButtons, ProjectMetaLine, TechList, accentStyle, categoryLabel } from "@/components/project/project-ui"
 
 export const dynamicParams = false
 
@@ -76,7 +77,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </div>
       </header>
 
-      <ProjectCover p={p} eager className="mt-12 rounded-3xl border shadow-[0_30px_80px_-40px_rgba(0,0,0,0.45)]" />
+      <ProjectMedia p={p} eager className="mt-12 rounded-3xl border shadow-[0_30px_80px_-40px_rgba(0,0,0,0.45)]" />
 
       <div className="mt-14 grid gap-12 md:grid-cols-[1fr_15rem]">
         <div className="min-w-0 space-y-10">
@@ -130,9 +131,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       {p.galleryUrls && p.galleryUrls.length > 0 && (
         <section aria-label="Screenshots" className="mt-16 grid gap-4 sm:grid-cols-2">
-          {p.galleryUrls.map((url, j) => (
-            <img key={url} src={url} alt={`${p.title}, screenshot ${j + 1}`} loading="lazy" className="w-full rounded-2xl border bg-muted" />
-          ))}
+          {p.galleryUrls.map((url, j) =>
+            /\.(mp4|webm)$/i.test(url) ? (
+              <LoopVideo key={url} src={url} className="w-full rounded-2xl border bg-black" />
+            ) : (
+              <img key={url} src={url} alt={`${p.title}, screenshot ${j + 1}`} loading="lazy" className="w-full rounded-2xl border bg-muted" />
+            )
+          )}
         </section>
       )}
 

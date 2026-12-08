@@ -4,6 +4,8 @@ The personal website of **Dhruv Agrawat**: portfolio, writing, travel journal, a
 
 **Live:** [dhruvagrawat.com](https://dhruvagrawat.com)
 
+<img src="docs/demo.gif" alt="dhruvagrawat.com home page" width="100%" />
+
 ## What's on the site
 
 - **Portfolio**: projects, about page, and résumé

@@ -1,14 +1,15 @@
 "use client"
 
-import { useMemo, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { Search, X } from "lucide-react"
 import type { ProjectMeta } from "@/content/types"
 import { ProjectCard } from "./project-card"
+import { ProjectModal } from "./project-modal"
 
 type Group = { id: string; label: string; blurb: string; projects: ProjectMeta[] }
 
 /** Category chips + search over every project. With no filter it shows each category as its own section. */
-export function ProjectsExplorer({ groups }: { groups: Group[] }) {
+export function ProjectsExplorer({ groups, details }: { groups: Group[]; details: Record<string, ReactNode> }) {
   const [active, setActive] = useState<string>("all")
   const [query, setQuery] = useState("")
   const top = useRef<HTMLDivElement>(null)
@@ -19,6 +20,22 @@ export function ProjectsExplorer({ groups }: { groups: Group[] }) {
     if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: "smooth", block: "start" })
   }
   const all = useMemo(() => groups.flatMap((g) => g.projects), [groups])
+
+  /* the open popup lives in the URL (?p=<slug>) so it can be shared and linked to */
+  const [openSlug, setOpenSlug] = useState<string | null>(null)
+  useEffect(() => {
+    const read = () => setOpenSlug(new URLSearchParams(location.search).get("p"))
+    read()
+    addEventListener("popstate", read)
+    return () => removeEventListener("popstate", read)
+  }, [])
+  const open = useCallback((slug: string | null) => {
+    setOpenSlug(slug)
+    const url = new URL(location.href)
+    if (slug) url.searchParams.set("p", slug)
+    else url.searchParams.delete("p")
+    history.replaceState(history.state, "", url)
+  }, [])
 
   const q = query.trim().toLowerCase()
   const matches = (p: ProjectMeta) =>
@@ -35,6 +52,15 @@ export function ProjectsExplorer({ groups }: { groups: Group[] }) {
             projects: (active === "all" ? all : (groups.find((g) => g.id === active)?.projects ?? [])).filter(matches),
           },
         ]
+
+  const order = sections.flatMap((s) => s.projects).length ? sections.flatMap((s) => s.projects) : all
+  const idx = order.findIndex((p) => p.slug === openSlug)
+  const current = idx >= 0 ? order[idx] : (all.find((p) => p.slug === openSlug) ?? null)
+  const step = (d: number) => {
+    const list = idx >= 0 ? order : all
+    const i = list.findIndex((p) => p.slug === openSlug)
+    open(list[(i + d + list.length) % list.length].slug)
+  }
 
   const chip = (id: string, label: string, count: number) => (
     <button
@@ -99,7 +125,7 @@ export function ProjectsExplorer({ groups }: { groups: Group[] }) {
               <ul className="grid gap-6 md:grid-cols-2">
                 {s.projects.map((p, i) => (
                   <li key={p.slug}>
-                    <ProjectCard p={p} eager={si === 0 && i < 2} />
+                    <ProjectCard p={p} eager={si === 0 && i < 2} onOpen={() => open(p.slug)} />
                   </li>
                 ))}
               </ul>
@@ -107,6 +133,14 @@ export function ProjectsExplorer({ groups }: { groups: Group[] }) {
           </section>
         ))}
       </div>
+      <ProjectModal
+        p={current}
+        details={current ? details[current.slug] : undefined}
+        onClose={() => open(null)}
+        onPrev={() => step(-1)}
+        onNext={() => step(1)}
+        position={current ? `${String((idx >= 0 ? idx : all.indexOf(current)) + 1).padStart(2, "0")} / ${String((idx >= 0 ? order : all).length).padStart(2, "0")}` : ""}
+      />
     </div>
   )
 }

@@ -118,10 +118,11 @@ export function ForkNote({ p }: { p: ProjectMeta }) {
   )
 }
 
-/** Screenshot, or a generated poster in the project's accent colour when there isn't one. */
-export function ProjectCover({ p, className = "", eager = false }: { p: ProjectMeta; className?: string; eager?: boolean }) {
-  const badge = p.status && (
-    <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-white backdrop-blur">
+/** Status pill shown over a project's media (pulses while active or in development). */
+export function StatusBadge({ p }: { p: ProjectMeta }) {
+  if (!p.status) return null
+  return (
+    <span className="absolute left-3 top-3 z-[1] inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-white backdrop-blur">
       {isLive(p.status) && (
         <span className="relative flex size-1.5">
           <span className={`absolute inline-flex size-full animate-ping rounded-full opacity-75 ${isBuilding(p.status) ? "bg-amber-400" : "bg-emerald-400"}`} />
@@ -131,6 +132,11 @@ export function ProjectCover({ p, className = "", eager = false }: { p: ProjectM
       {p.status}
     </span>
   )
+}
+
+/** Screenshot, or a generated poster in the project's accent colour when there isn't one. */
+export function ProjectCover({ p, className = "", eager = false }: { p: ProjectMeta; className?: string; eager?: boolean }) {
+  const badge = <StatusBadge p={p} />
 
   if (p.coverImage) {
     return (

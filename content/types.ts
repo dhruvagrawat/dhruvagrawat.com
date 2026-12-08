@@ -115,8 +115,11 @@ export type ProjectMeta = {
   /** any other buttons: case study, App Store, demo video… */
   links?: { label: string; href: string }[]
 
-  /** screenshot, e.g. /projects/<slug>/cover.webp (16:9 works best) */
+  /** screenshot, e.g. /projects/<slug>/cover.webp (16:9 works best); also the video's poster */
   coverImage?: string
+  /** short muted looping demo, e.g. /projects/<slug>/demo.mp4 (16:9): plays on the card and in the popup */
+  video?: string
+  /** extra screenshots or clips (.mp4/.webm play as silent loops), shown in the popup and on the project page */
   galleryUrls?: string[]
   /** CSS colour for this project's accent, e.g. "#7c3aed" or "oklch(0.6 0.2 300)" */
   accent?: string

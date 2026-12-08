@@ -154,7 +154,7 @@ export default function Page() {
               <li key={p.slug} style={accentStyle(p)}>
                 <Rise delay={i * 0.06}>
                   <Link
-                    href={`/projects/${p.slug}`}
+                    href={`/projects?p=${p.slug}`}
                     className="group grid gap-4 overflow-hidden rounded-3xl border bg-card p-6 transition-all duration-500 hover:-translate-y-1 hover:border-[var(--accent-project)]/40 hover:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.35)] sm:grid-cols-[5rem_1fr_auto] sm:items-start sm:p-8"
                   >
                     <span className="font-display text-5xl leading-none text-[var(--accent-project)] opacity-80">{String(i + 1).padStart(2, "0")}</span>

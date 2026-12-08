@@ -39,6 +39,15 @@ export const allProjects: ProjectMeta[] = [
     githubUrl: `${GH}/rolewire`,
     repoPrivate: true,
     coverImage: "/projects/rolewire/cover.webp",
+    video: "/projects/rolewire/demo.mp4",
+    galleryUrls: [
+      "/projects/rolewire/web-tracker-dark.webp",
+      "/projects/rolewire/web-feed-detail-light.webp",
+      "/projects/rolewire/mobile-feed-dark.webp",
+      "/projects/rolewire/mobile-tracker-dark.webp",
+      "/projects/rolewire/web-board-light.webp",
+      "/projects/rolewire/mobile-job-light.webp",
+    ],
     highlights: [
       "Scrapes Greenhouse, Lever, Ashby and Workable boards plus RemoteOK, Remotive, We Work Remotely, Arbeitnow and HN “Who's hiring”",
       "One scraper package runs unchanged on Node, Cloudflare Workers and Supabase Edge Functions",
@@ -76,6 +85,7 @@ A pnpm monorepo: a Next.js 16 web app, an Expo app, a Chrome MV3 extension built
     githubUrl: `${GH}/argos`,
     repoPrivate: true,
     coverImage: "/projects/argos/cover.webp",
+    video: "/projects/argos/demo.mp4",
     highlights: [
       "Meshes are parsed client-side and their exact volume is computed with the divergence theorem",
       "Price updates on every change: material, colour, layer height, infill, finish, scale and quantity",
@@ -109,6 +119,7 @@ Payments sit behind a provider interface so the gateway can be swapped without t
     githubUrl: `${GH}/cartpool`,
     repoPrivate: true,
     coverImage: "/projects/cartpool/cover.webp",
+    video: "/projects/cartpool/demo.mp4",
     highlights: [
       "Shared carts, group carts and saved-for-later carts inside any Shopify store",
       "Discounts run as Shopify Functions, so they apply at checkout with no extra scripts",
@@ -140,6 +151,7 @@ It's at v0.1: a first draft ready for dev-store testing.`,
     githubUrl: `${GH}/app-applyo`,
     links: [{ label: "Mobile app (private)", href: `${GH}/app-applyo-mobile` }],
     coverImage: "/projects/applyo/cover.webp",
+    video: "/projects/applyo/demo.mp4",
     highlights: [
       "Resume optimisation, cover-letter generation and ATS analysis in one workspace",
       "Application tracking alongside the AI tools, so materials and status live together",
@@ -172,6 +184,7 @@ Built with Next.js 16 and React 19 on Supabase (Postgres, auth and storage), wit
     liveUrl: "https://dino.dhruvagrawat.com",
     githubUrl: `${GH}/dino`,
     coverImage: "/projects/voltbot/cover.webp",
+    video: "/projects/voltbot/demo.mp4",
     highlights: [
       "Plays completely offline; all progress is stored on the device",
       "Power-ups and close-call combos, with bots, skins and worlds to unlock",
@@ -217,6 +230,7 @@ Built with Next.js 16 and React 19 on Supabase (Postgres, auth and storage), wit
     liveUrl: "https://fly-brain-sim.vercel.app",
     githubUrl: `${GH}/fly-brain-sim`,
     coverImage: "/projects/flybrain/cover.webp",
+    video: "/projects/flybrain/demo.mp4",
     highlights: [
       "Reimplements the Shiu et al. (2024) whole-brain model: one simulated second in about 9 s on one CPU core",
       "Reproduces the paper's key result: stimulating sugar neurons drives the feeding motor neuron MN9 at ~115 Hz",
@@ -253,6 +267,8 @@ The science comes from the FlyWire connectome (Dorkenwald et al. and Schlegel et
     githubUrl: `${GH}/sonolith`,
     repoPrivate: true,
     coverImage: "/projects/sonolith/cover.webp",
+    video: "/projects/sonolith/demo.mp4",
+    galleryUrls: ["kaleidofractal", "liquidorb", "radialbloom", "particlegalaxy", "synthhorizon", "mandelbrot"].map((m) => `/projects/sonolith/${m}.mp4`),
     highlights: [
       "10 WebGL shader modes with feedback buffers and 10 canvas renderers, each with live controls",
       "Math Lab: write your own visuals as live formulas wired to the audio",
@@ -277,7 +293,10 @@ Graph Lab and Formula Lab take formulas you type, from polar butterflies to a Ma
     accent: "#22c55e",
     description:
       "A market-microstructure terminal that runs entirely in the browser with no backend: live order-book reconstruction, a liquidity heatmap, feed-latency telemetry and a paper-trading market maker.",
-    technologies: ["TypeScript", "Vite", "WebSockets", "Vitest"],
+    technologies: ["TypeScript", "Vite", "WebSockets", "Canvas", "Vitest"],
+    githubUrl: `${GH}/kairos`,
+    coverImage: "/projects/kairos/cover.webp",
+    video: "/projects/kairos/demo.mp4",
     highlights: [
       "Rebuilds the level-2 order book from a live Binance feed, with snapshot + diff resyncs",
       "Estimates the exchange-to-local clock offset to measure true feed latency",
@@ -298,10 +317,8 @@ Graph Lab and Formula Lab take formulas you type, from polar butterflies to a Ma
     description:
       "A self-hosted security operations dashboard: Wazuh SIEM alerts, Suricata IDS events, CVE threat intel and physical sites on a GPU-rendered globe, in one real-time screen.",
     technologies: ["Next.js 16", "TypeScript", "MapLibre GL", "Docker", "Wazuh", "Suricata"],
-    liveUrl: "https://osirisai.live",
     githubUrl: `${GH}/nakime/tree/volt`,
     forkOf: { name: "OSIRIS", href: "https://github.com/simplifaisoul/osiris" },
-    coverImage: "/projects/nakime-volt/cover.webp",
     highlights: [
       "Unified, severity-sorted alert feed across Wazuh and Suricata with response suggestions",
       "Live CVE feed from CISA's Known Exploited Vulnerabilities catalogue",
@@ -369,6 +386,7 @@ Graph Lab and Formula Lab take formulas you type, from polar butterflies to a Ma
     liveUrl: "https://convert.dhruvagrawat.com",
     githubUrl: `${GH}/Convert`,
     coverImage: "/projects/convert/cover.webp",
+    video: "/projects/convert/demo.mp4",
     highlights: [
       "Images between JPG, PNG, WEBP, GIF and BMP, in batches",
       "PDF, DOCX, Markdown, HTML and text converted in either direction, CSV ↔ JSON",
@@ -390,6 +408,7 @@ Graph Lab and Formula Lab take formulas you type, from polar butterflies to a Ma
     githubUrl: `${GH}/Virustotal-link-checker`,
     repoPrivate: true,
     coverImage: "/projects/hookx/cover.webp",
+    video: "/projects/hookx/demo.mp4",
   },
   {
     slug: "url-shortener",
@@ -412,8 +431,8 @@ Graph Lab and Formula Lab take formulas you type, from polar butterflies to a Ma
     startDate: "2025-05-15",
     status: "Completed",
     accent: "#f59e0b",
-    description: "A Chrome extension that replaces the new-tab page with a fresh wallpaper.",
-    technologies: ["JavaScript", "Chrome Extensions"],
+    description: "A Chrome extension that keeps your own uploaded wallpapers in your account and syncs the active one across every Chrome you sign in to.",
+    technologies: ["Chrome MV3", "JavaScript", "Supabase Auth", "Supabase Storage"],
     githubUrl: `${GH}/Chrom-wallpaper-extention`,
     repoPrivate: true,
   },
@@ -432,8 +451,9 @@ Graph Lab and Formula Lab take formulas you type, from polar butterflies to a Ma
       "The site for Quadcydle, my digital studio that builds, hosts, runs and grows websites, stores and apps. Services, case studies, pricing and a journal.",
     technologies: ["Next.js 14", "Tailwind CSS", "Framer Motion", "Lenis"],
     liveUrl: "https://quadcydle.com",
-    githubUrl: "https://github.com/Quadcydle/quadcydle.com",
+    githubUrl: `${GH}/quadcydle.com`,
     coverImage: "/projects/quadcydle/cover.webp",
+    video: "/projects/quadcydle/demo.mp4",
     highlights: [
       "Almost all copy lives in one file: add a service and it appears in the menu, footer, homepage and contact form",
       "A first-visit intro, an orbiting hero and smooth scrolling, with reduced-motion respected",
@@ -455,6 +475,7 @@ Graph Lab and Formula Lab take formulas you type, from polar butterflies to a Ma
     liveUrl: "https://dhruvagrawat.com",
     githubUrl: `${GH}/dhruvagrawat.com`,
     coverImage: "/projects/dhruvagrawat-com/cover.webp",
+    video: "/projects/dhruvagrawat-com/demo.mp4",
     highlights: [
       "Almost every page is pre-rendered static HTML, so it loads fast and costs next to nothing to host",
       "Photos are converted to small WebP copies ahead of time instead of paying for image optimisation",
@@ -486,6 +507,7 @@ Graph Lab and Formula Lab take formulas you type, from polar butterflies to a Ma
     githubUrl: `${GH}/Ed-Tech-platform`,
     repoPrivate: true,
     coverImage: "/projects/studynotion/cover.webp",
+    video: "/projects/studynotion/demo.mp4",
   },
   {
     slug: "discord-clone",
@@ -499,19 +521,6 @@ Graph Lab and Formula Lab take formulas you type, from polar butterflies to a Ma
       "A full-stack Discord clone with servers, channels and roles, real-time chat over Socket.io, file attachments and voice and video rooms.",
     technologies: ["Next.js 13", "Socket.io", "Prisma", "MySQL", "Clerk", "LiveKit"],
     githubUrl: `${GH}/discord-chat-app`,
-  },
-  {
-    slug: "threads-clone",
-    title: "Threads clone",
-    category: "early",
-    year: "2024",
-    startDate: "2024-06-29",
-    status: "Completed",
-    accent: "#71717a",
-    description: "A Threads-style social app with posts, replies and communities, accounts via Clerk and image uploads.",
-    technologies: ["Next.js", "Clerk", "MongoDB", "UploadThing"],
-    githubUrl: `${GH}/threads`,
-    repoPrivate: true,
   },
   {
     slug: "emarket",
