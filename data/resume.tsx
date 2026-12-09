@@ -121,6 +121,18 @@ export const DATA = {
 
   work: [
     {
+      company: "Fractional Co-Founders",
+      href: "",
+      badges: ["Fractional"],
+      location: "Remote",
+      title: "Web Engineering · Fractional Co-Founder",
+      logoUrl: "",
+      start: "April 2026",
+      end: "Present",
+      description:
+        "Fractional co-founder for companies stuck between \u201cwe have traction\u201d and \u201cthis should be working better\u201d. I own the gaps across web engineering, growth, systems and positioning: if it\u2019s unclear I make it clear, and if it\u2019s broken I fix it.",
+    },
+    {
       company: "Quadcydle",
       href: "https://quadcydle.com",
       badges: ["Co-Founder"],
@@ -131,6 +143,18 @@ export const DATA = {
       end: "Present",
       description:
         "Co-founded a technology agency focused on building digital solutions for small and remote businesses. Led full-stack development, hiring, mentoring, and delivery of scalable web applications.",
+    },
+    {
+      company: "CData Consulting",
+      href: "",
+      badges: [],
+      location: "Remote (Toronto, Canada)",
+      title: "Data Engineer",
+      logoUrl: "",
+      start: "August 2025",
+      end: "May 2026",
+      description:
+        "Designed and ran data pipelines for ingesting, processing and transforming large datasets on AWS, Snowflake and Apache Airflow. Built and maintained Airflow DAGs, optimised transformations and queries for faster analytical workloads, and monitored workflows for reliability and data integrity.",
     },
     {
       company: "CData Insights",
@@ -169,6 +193,42 @@ export const DATA = {
         "Worked on a Web3-based ticketing platform, contributing to product features, integrations, and performance optimization.",
     },
     {
+      company: "BrutWood",
+      href: "",
+      badges: [],
+      location: "Remote (Canada)",
+      title: "Full-Stack Developer",
+      logoUrl: "",
+      start: "February 2024",
+      end: "March 2024",
+      description:
+        "Designed and built web applications on the MERN stack and Next.js with a cross-functional team. Led a key project that raised user retention by 25%, shipped features that grew site traffic by 20%, and streamlined the process to cut deployment times by 50%.",
+    },
+    {
+      company: "IEEE DTU",
+      href: "",
+      badges: [],
+      location: "New Delhi, India",
+      title: "Web Developer Intern",
+      logoUrl: "",
+      start: "November 2023",
+      end: "December 2023",
+      description:
+        "Designed and built a responsive React website for IEEE DTU members, applying modern UI/UX practices for a more intuitive interface.",
+    },
+    {
+      company: "CodSoft",
+      href: "",
+      badges: [],
+      location: "New Delhi, India",
+      title: "Web Development Intern",
+      logoUrl: "",
+      start: "October 2023",
+      end: "October 2023",
+      description:
+        "Worked on front-end and back-end tasks, building user-friendly web interfaces and optimising application performance.",
+    },
+    {
       company: "Freelance",
       href: "",
       badges: ["Self-Employed"],
@@ -191,6 +251,18 @@ export const DATA = {
       end: "May 2023",
       description:
         "Developed MERN stack applications, collaborated with design teams, and handled production deployments.",
+    },
+    {
+      company: "Clothzaholic",
+      href: "",
+      badges: ["Founder"],
+      location: "New Delhi, India",
+      title: "Start-up Founder",
+      logoUrl: "",
+      start: "October 2021",
+      end: "May 2022",
+      description:
+        "Started under the Delhi government's Entrepreneurship Mindset Curriculum: sold rebranded clothing directly to customers through automated online ordering, and closed with a 25% profit on the initial investment.",
     },
   ],
 

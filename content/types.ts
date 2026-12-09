@@ -74,6 +74,8 @@ export type MusicMeta = {
 export const PROJECT_CATEGORIES = [
   { id: "products", label: "Products", blurb: "Startups and apps I design, build and run." },
   { id: "research", label: "Science & creative", blurb: "Simulations, visualizers and experiments in the browser." },
+  { id: "client", label: "Client work", blurb: "Websites and apps I've built for businesses." },
+  { id: "portfolios", label: "Portfolios", blurb: "Personal sites for researchers, marketers and founders." },
   { id: "open-source", label: "Open source & forks", blurb: "Forks I extend and fixes merged upstream." },
   { id: "tools", label: "Tools", blurb: "Small utilities that run in the browser." },
   { id: "websites", label: "Websites", blurb: "My studio's site and this one." },
