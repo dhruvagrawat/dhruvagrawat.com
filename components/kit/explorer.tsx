@@ -108,7 +108,11 @@ export function ToolExplorer({ items, cats, featured }: { items: ExplorerItem[];
           <input
             ref={input}
             value={q}
-            onChange={(e) => setQ(e.target.value)}
+            onChange={(e) => {
+              // a fresh search looks everywhere; pick a chip afterwards to narrow it
+              if (!q.trim() && e.target.value.trim()) setCat(null)
+              setQ(e.target.value)
+            }}
             placeholder={`Search ${items.length} tools: “merge pdf”, “remove background”, “json to csv”…`}
             aria-label="Search tools"
             className="w-full rounded-2xl border bg-card py-3.5 pl-12 pr-24 text-base shadow-sm outline-none transition focus:border-primary/60 focus:ring-4 focus:ring-primary/10"
@@ -139,17 +143,17 @@ export function ToolExplorer({ items, cats, featured }: { items: ExplorerItem[];
                 <a
                   key={c.name}
                   href={`#${c.name.toLowerCase()}`}
-                  className="group flex flex-col gap-3 rounded-2xl border bg-card p-4 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm"
+                  className="group flex flex-col gap-2 rounded-2xl border bg-card p-3 transition sm:gap-3 sm:p-4 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm"
                 >
                   <span className="flex items-center justify-between">
-                    <span className="flex size-10 items-center justify-center rounded-xl bg-muted text-muted-foreground transition-colors group-hover:bg-primary/10 group-hover:text-primary">
+                    <span className="flex size-8 items-center justify-center rounded-xl bg-muted sm:size-10 text-muted-foreground transition-colors group-hover:bg-primary/10 group-hover:text-primary">
                       <I className="size-5" aria-hidden />
                     </span>
                     <span className="font-mono text-xs text-muted-foreground">{c.count}</span>
                   </span>
                   <span>
-                    <span className="block font-display text-2xl leading-tight">{c.name}</span>
-                    <span className="mt-1 line-clamp-2 block text-xs leading-relaxed text-muted-foreground">{c.info}</span>
+                    <span className="block font-display text-xl leading-tight sm:text-2xl">{c.name}</span>
+                    <span className="mt-1 line-clamp-2 hidden text-xs sm:block leading-relaxed text-muted-foreground">{c.info}</span>
                   </span>
                 </a>
               )
