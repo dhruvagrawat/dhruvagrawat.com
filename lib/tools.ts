@@ -571,7 +571,7 @@ export function toolMetadata(slug: string): Metadata {
       siteName: DATA.name,
       type: "website",
     },
-    twitter: { card: "summary", title: t.title, description: t.description },
+    twitter: { card: "summary_large_image", title: t.title, description: t.description },
     ...(t.noindex ? { robots: { index: false, follow: false } } : {}),
   }
 }

@@ -7,6 +7,8 @@ import { personRef } from "@/lib/person"
 import { seoTitle } from "@/lib/seo"
 import { KIT, getKit, kitHref } from "@/lib/kit/catalog"
 import { KitRunner } from "@/components/kit/runner"
+import { ShareBar } from "@/components/kit/share"
+import { faqs, keywords, steps } from "@/lib/kit/seo"
 
 export const dynamicParams = false
 
@@ -21,8 +23,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: seoTitle(title),
     description: `${t.desc} Free, no sign-up, and nothing leaves your device.`,
+    keywords: keywords(t),
     alternates: { canonical: `/tools/${t.slug}` },
-    openGraph: { title, description: t.desc, url: `/tools/${t.slug}` },
+    openGraph: { title, description: `${t.desc} Free, runs in your browser.`, url: `/tools/${t.slug}`, type: "website", siteName: DATA.name },
+    twitter: { card: "summary_large_image", title, description: `${t.desc} Free, runs in your browser.` },
   }
 }
 
@@ -35,6 +39,9 @@ export default async function KitToolPage({ params }: { params: Promise<{ slug: 
   const start = Math.max(0, related.findIndex((x) => x.slug > t.slug))
   const more = [...related.slice(start), ...related.slice(0, start)].slice(0, 8)
 
+  const how = steps(t)
+  const qa = faqs(t)
+  const url = `${DATA.url}/tools/${t.slug}`
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -48,6 +55,17 @@ export default async function KitToolPage({ params }: { params: Promise<{ slug: 
         isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         author: personRef,
+        image: `${url}/opengraph-image`,
+        featureList: ["Runs in your browser", "Nothing uploaded", "Free, no sign-up"],
+      },
+      {
+        "@type": "HowTo",
+        name: `How to use ${t.name}`,
+        step: how.map((h, i) => ({ "@type": "HowToStep", position: i + 1, name: h.name, text: h.text })),
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: qa.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
       },
       {
         "@type": "BreadcrumbList",
@@ -100,6 +118,39 @@ export default async function KitToolPage({ params }: { params: Promise<{ slug: 
       </header>
 
       <KitRunner slug={t.slug} mod={t.mod} />
+
+      <ShareBar url={url} title={`${t.name}, free in your browser`} text={t.desc} className="mt-10 border-t pt-6" />
+
+      <section className="mt-16 grid gap-10 lg:grid-cols-[1fr_1.2fr]" aria-label="About this tool">
+        <div>
+          <h2 className="font-mono text-[11px] uppercase tracking-[0.28em] text-muted-foreground">How to use {t.name}</h2>
+          <ol className="mt-5 space-y-5">
+            {how.map((h, i) => (
+              <li key={h.name} className="flex gap-4">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full border bg-card font-mono text-sm text-primary">{i + 1}</span>
+                <span>
+                  <span className="block font-medium">{h.name}</span>
+                  <span className="mt-0.5 block text-sm leading-relaxed text-muted-foreground">{h.text}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div>
+          <h2 className="font-mono text-[11px] uppercase tracking-[0.28em] text-muted-foreground">Questions</h2>
+          <div className="mt-5 divide-y rounded-2xl border bg-card">
+            {qa.map((f) => (
+              <details key={f.q} className="group px-5 py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-90" aria-hidden />
+                </summary>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {more.length > 0 && (
         <section className="mt-20" aria-labelledby="more-tools">

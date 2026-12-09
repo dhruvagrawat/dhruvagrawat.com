@@ -16,7 +16,7 @@ json-schema | JSON Schema Generator | Generate a JSON Schema from an example doc
 json-to-typescript | JSON to TypeScript | Generate TypeScript interfaces from JSON.
 json-to-csv | JSON to CSV | Convert an array of JSON objects into CSV, nested fields flattened.
 json-to-sql | JSON to SQL | Turn JSON records into CREATE TABLE and INSERT statements.
-yaml-json | YAML ⇄ JSON | Convert YAML to JSON and JSON to YAML.
+yaml-json | YAML to JSON (and Back) | Convert YAML to JSON and JSON to YAML.
 csv-to-json | CSV to JSON | Convert CSV into JSON objects, arrays or a keyed map.
 csv-to-sql | CSV to SQL | Turn CSV into a CREATE TABLE plus INSERT statements.
 csv-studio | CSV Viewer | View CSV as a table with quick filtering and sorting.

@@ -56,6 +56,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // the browser toolkit (/tools/<slug>); entries that point at a standalone page are already listed above
   const kitPages: MetadataRoute.Sitemap = KIT.filter((t) => !t.href).map((t) => ({
     url: `${base}/tools/${t.slug}`,
+    images: [`${base}/tools/${t.slug}/opengraph-image`],
     lastModified: new Date(SITE_UPDATED),
     changeFrequency: "monthly",
     priority: 0.6,

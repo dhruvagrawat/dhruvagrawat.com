@@ -5,6 +5,7 @@ import { seoTitle } from "@/lib/seo"
 import { KIT, KIT_CATS, KIT_CAT_INFO, kitHref } from "@/lib/kit/catalog"
 import { TOOLS } from "@/lib/tools"
 import { TOOL_COUNT_ROUND } from "@/lib/toolcount"
+import { ShareBar } from "@/components/kit/share"
 import { ToolExplorer, type ExplorerItem, type Featured } from "@/components/kit/explorer"
 
 const title = `${TOOL_COUNT_ROUND} Free Online Tools — PDF, Image, Video, Dev & More`
@@ -14,7 +15,9 @@ export const metadata: Metadata = {
   title: seoTitle(title),
   description,
   alternates: { canonical: "/tools" },
-  openGraph: { title, description, url: "/tools" },
+  openGraph: { title, description, url: "/tools", type: "website", siteName: DATA.name },
+  twitter: { card: "summary_large_image", title, description },
+  keywords: ["free online tools", "browser tools", "pdf tools", "image tools", "video tools", "developer tools", "no upload", "no sign up"],
 }
 
 // standalone pages that aren't already in the toolkit catalog (live data, games, services)
@@ -58,6 +61,7 @@ export default function ToolsPage() {
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
             PDFs, images, video, audio, data, code, invoices and everyday calculators. Every one runs on your own device, so your files never get uploaded anywhere. Free, no account, no ads.
           </p>
+          <ShareBar url={`${DATA.url}/tools`} title={`${TOOL_COUNT_ROUND} free tools that run in your browser`} className="mt-6" />
         </div>
         <ul className="flex flex-wrap gap-2 text-xs lg:flex-col lg:items-end">
           {[

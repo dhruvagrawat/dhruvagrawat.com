@@ -3,6 +3,7 @@ import { ChevronRight } from "lucide-react"
 import { DATA } from "@/data/resume"
 import { personRef } from "@/lib/person"
 import { getTool, relatedTools } from "@/lib/tools"
+import { ShareBar } from "@/components/kit/share"
 
 /** JSON-LD for a tool page: WebApplication + BreadcrumbList (+ FAQPage when there are FAQs). */
 export function ToolJsonLd({ slug }: { slug: string }) {
@@ -67,10 +68,10 @@ export function ToolBreadcrumb({ slug }: { slug: string }) {
 export function ToolExtras({ slug, className = "max-w-3xl" }: { slug: string; className?: string }) {
   const t = getTool(slug)
   const related = relatedTools(slug)
-  if (!t.faq.length && !related.length) return null
 
   return (
     <div className={`container mx-auto px-4 pb-8 ${className}`}>
+      <ShareBar url={`${DATA.url}/${t.slug}`} title={`${t.label}, free online`} text={t.blurb} className="mt-10 border-t pt-6" />
       {t.faq.length > 0 && (
         <section className="mt-12" aria-labelledby={`${slug}-faq`}>
           <h2 id={`${slug}-faq`} className="text-lg font-semibold mb-3">
