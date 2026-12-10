@@ -294,6 +294,7 @@ Graph Lab and Formula Lab take formulas you type, from polar butterflies to a Ma
     description:
       "A market-microstructure terminal that runs entirely in the browser with no backend: live order-book reconstruction, a liquidity heatmap, feed-latency telemetry and a paper-trading market maker.",
     technologies: ["TypeScript", "Vite", "WebSockets", "Canvas", "Vitest"],
+    liveUrl: "https://kairos.dhruvagrawat.com",
     githubUrl: `${GH}/kairos`,
     coverImage: "/projects/kairos/cover.webp",
     video: "/projects/kairos/demo.mp4",
@@ -301,6 +302,31 @@ Graph Lab and Formula Lab take formulas you type, from polar butterflies to a Ma
       "Rebuilds the level-2 order book from a live Binance feed, with snapshot + diff resyncs",
       "Estimates the exchange-to-local clock offset to measure true feed latency",
       "Paper-trades an Avellaneda–Stoikov market-making strategy against the live book",
+    ],
+  },
+
+  {
+    slug: "talos",
+    title: "TALOS",
+    category: "research",
+    featured: true,
+    year: "2026",
+    startDate: "2026-12-10",
+    status: "In development",
+    accent: "#06b6d4",
+    description:
+      "A camera-first, hardware-agnostic self-driving stack: phones, dashcams and GoPros become the car's eyes, a Rust driving brain fuses them and drives, and a 3D city simulator in the browser lets you watch it work.",
+    technologies: ["Rust", "WebAssembly", "JavaScript", "three.js", "Node.js", "WebSockets", "Leaflet", "YOLO", "FastAPI"],
+    liveUrl: "https://talos.dhruvagrawat.com",
+    githubUrl: `${GH}/TALOS`,
+    coverImage: "/projects/talos/cover.webp",
+    video: "/projects/talos/demo.mp4",
+    galleryUrls: ["jaywalk", "night", "bigmap", "app", "camera"].map((m) => `/projects/talos/${m}.mp4`),
+    highlights: [
+      "Rust brain (native and WebAssembly): monocular ranging, multi-camera tracking, A* lane routing, pure pursuit + IDM planning and AEB, at 1–3 µs per decision",
+      "Procedural three.js city with traffic, pedestrians, signals, day/night and fog, where the real brain drives using only four virtual cameras",
+      "Any phone becomes a camera node; Core budgets bandwidth across feeds and a safety supervisor can always bring the car to a controlled stop",
+      "Driver app with OpenStreetMap routing and hazard reports, plus a fleet server that builds a shared hazard map from every ride",
     ],
   },
 
