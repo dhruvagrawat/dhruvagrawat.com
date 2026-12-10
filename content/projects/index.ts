@@ -206,6 +206,8 @@ Built with Next.js 16 and React 19 on Supabase (Postgres, auth and storage), wit
     description:
       "A privacy-first Android chat app where photos arrive locked behind a blur, pixelate or noir filter and only reveal on tap. Fully self-hostable on Supabase.",
     technologies: ["Expo SDK 54", "React Native", "Supabase Realtime", "Supabase Storage", "TypeScript"],
+    coverImage: "/projects/hide-and-speak/cover.webp",
+    video: "/projects/hide-and-speak/demo.mp4",
     githubUrl: `${GH}/hide-and-speak`,
     highlights: [
       "Real-time messaging over Supabase postgres_changes subscriptions",
@@ -545,6 +547,7 @@ Graph Lab and Formula Lab take formulas you type, from polar butterflies to a Ma
   {
     slug: "nakime-volt",
     title: "Nakime Volt",
+    featured: true,
     category: "open-source",
     year: "2026",
     startDate: "2026-05-12",
@@ -553,6 +556,8 @@ Graph Lab and Formula Lab take formulas you type, from polar butterflies to a Ma
     description:
       "A self-hosted security operations dashboard: Wazuh SIEM alerts, Suricata IDS events, CVE threat intel and physical sites on a GPU-rendered globe, in one real-time screen.",
     technologies: ["Next.js 16", "TypeScript", "MapLibre GL", "Docker", "Wazuh", "Suricata"],
+    coverImage: "/projects/nakime-volt/cover.webp",
+    video: "/projects/nakime-volt/demo.mp4",
     githubUrl: `${GH}/nakime/tree/volt`,
     forkOf: { name: "OSIRIS", href: "https://github.com/simplifaisoul/osiris" },
     highlights: [
@@ -632,7 +637,6 @@ Graph Lab and Formula Lab take formulas you type, from polar butterflies to a Ma
   {
     slug: "hookx",
     title: "HookX",
-    featured: true,
     category: "tools",
     year: "2025",
     startDate: "2025-12-02",
@@ -757,6 +761,9 @@ Graph Lab and Formula Lab take formulas you type, from polar butterflies to a Ma
     description:
       "A full-stack Discord clone with servers, channels and roles, real-time chat over Socket.io, file attachments and voice and video rooms.",
     technologies: ["Next.js 13", "Socket.io", "Prisma", "MySQL", "Clerk", "LiveKit"],
+    coverImage: "/projects/discord-clone/cover.webp",
+    video: "/projects/discord-clone/demo.mp4",
+    galleryUrls: ["/projects/discord-clone/videochat.webp", "/projects/discord-clone/audiochat.webp"],
     githubUrl: `${GH}/discord-chat-app`,
   },
   {
@@ -785,6 +792,8 @@ Graph Lab and Formula Lab take formulas you type, from polar butterflies to a Ma
     accent: "#ef4444",
     description: "A doctor-appointment booking app built in a weekend with my team at the HackCBS 6.0 hackathon.",
     technologies: ["React", "Firebase", "Express"],
+    coverImage: "/projects/hackcbs-healthcare/cover.webp",
+    video: "/projects/hackcbs-healthcare/demo.mp4",
     githubUrl: `${GH}/HackCBS6.0`,
   },
   {
@@ -829,7 +838,7 @@ export const projectExtras: Record<string, () => Promise<{ default: ComponentTyp
 }
 
 /** The home-page showcase, most interesting first. */
-const SHOWCASE_ORDER = ["talos", "flybrain", "sonolith", "kairos", "rolewire", "argos", "voltbot", "cartpool", "hookx"]
+const SHOWCASE_ORDER = ["talos", "flybrain", "sonolith", "kairos", "rolewire", "argos", "voltbot", "cartpool", "nakime-volt"]
 export const featuredProjects = allProjects
   .filter((p) => p.featured)
   .sort((a, b) => (SHOWCASE_ORDER.indexOf(a.slug) + 1 || 99) - (SHOWCASE_ORDER.indexOf(b.slug) + 1 || 99))
