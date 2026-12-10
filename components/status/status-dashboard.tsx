@@ -1,9 +1,8 @@
 "use client"
 
 import { useState, useEffect, useCallback, useRef } from "react"
-import { CheckCircle2, XCircle, AlertCircle, Lock, RefreshCw, Eye, EyeOff, Clock } from "lucide-react"
+import { CheckCircle2, XCircle, AlertCircle, RefreshCw, Clock } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -261,104 +260,6 @@ function ServiceGroup({ name, services }: { name: string; services: Service[] })
   )
 }
 
-// ── Private section ──────────────────────────────────────────────────────────
-// The password is checked on the server: private services are never sent to the
-// browser until the right password is supplied.
-
-function PrivateSection({
-  services,
-  count,
-  configured,
-  unlocked,
-  onUnlock,
-}: {
-  services: Service[]
-  count: number
-  configured: boolean
-  unlocked: boolean
-  onUnlock: (pw: string) => Promise<boolean>
-}) {
-  const [input, setInput] = useState("")
-  const [showPw, setShowPw] = useState(false)
-  const [error, setError] = useState(false)
-  const [busy, setBusy] = useState(false)
-
-  if (!configured && count === 0) return null
-
-  async function attempt() {
-    if (!input) return
-    setBusy(true)
-    const ok = await onUnlock(input)
-    setBusy(false)
-    if (!ok) {
-      setError(true)
-      setTimeout(() => setError(false), 1500)
-    }
-  }
-
-  return (
-    <section className="mb-8 mt-12">
-      <div className="flex items-center gap-2 mb-3">
-        <Lock size={16} className="text-muted-foreground" />
-        <h2 className="text-base font-semibold">Client Services</h2>
-        <Badge variant="secondary" className="text-xs">Private</Badge>
-      </div>
-
-      {unlocked ? (
-        <div className="rounded-xl border bg-card px-4">
-          {services.length === 0 ? (
-            <p className="py-6 text-sm text-muted-foreground text-center">No private services added yet.</p>
-          ) : (
-            services.map((svc) => <ServiceRow key={svc.id} svc={svc} />)
-          )}
-        </div>
-      ) : (
-        <div className="rounded-xl border bg-card flex flex-col items-center justify-center gap-3 px-4 py-10 text-center">
-          <Lock size={28} className="text-muted-foreground" />
-          <p className="text-sm font-medium">
-            {count > 0
-              ? `${count} client service${count === 1 ? "" : "s"} hidden`
-              : "Client services are hidden"}
-          </p>
-          {configured ? (
-            <>
-              <div className="flex gap-2 w-full max-w-xs">
-                <div className="relative flex-1">
-                  <Input
-                    type={showPw ? "text" : "password"}
-                    placeholder="Password"
-                    aria-label="Password for client services"
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    onKeyDown={(e) => e.key === "Enter" && attempt()}
-                    className={error ? "border-red-500" : ""}
-                  />
-                  <button
-                    type="button"
-                    aria-label={showPw ? "Hide password" : "Show password"}
-                    onClick={() => setShowPw(!showPw)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                  >
-                    {showPw ? <EyeOff size={15} /> : <Eye size={15} />}
-                  </button>
-                </div>
-                <Button onClick={attempt} size="sm" disabled={busy}>
-                  {busy ? "Checking…" : "Unlock"}
-                </Button>
-              </div>
-              {error && <p className="text-xs text-red-500">Incorrect password</p>}
-            </>
-          ) : (
-            <p className="text-xs text-muted-foreground">
-              Set <code>STATUS_PRIVATE_PASSWORD</code> to enable this section.
-            </p>
-          )}
-        </div>
-      )}
-    </section>
-  )
-}
-
 // ── Overall banner ───────────────────────────────────────────────────────────
 
 function OverallBanner({ services }: { services: Service[] }) {
@@ -403,23 +304,16 @@ function OverallBanner({ services }: { services: Service[] }) {
 
 // ── Main dashboard ───────────────────────────────────────────────────────────
 
-const PW_KEY = "status_pw"
-
 export function StatusDashboard() {
   const [data, setData] = useState<StatusResponse | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [lastRefresh, setLastRefresh] = useState<Date | null>(null)
   const [refreshing, setRefreshing] = useState(false)
-  const pwRef = useRef<string>("")
 
-  const fetchServices = useCallback(async (password?: string) => {
-    const pw = password ?? pwRef.current
+  const fetchServices = useCallback(async () => {
     try {
-      const res = await fetch("/api/status/services", {
-        cache: "no-store",
-        headers: pw ? { "x-status-password": pw } : undefined,
-      })
+      const res = await fetch("/api/status/services", { cache: "no-store" })
       const json = await res.json().catch(() => null)
       if (!res.ok || !json || !Array.isArray(json.services)) {
         setError(json?.error ?? `Couldn't load status (HTTP ${res.status}).`)
@@ -439,11 +333,6 @@ export function StatusDashboard() {
   }, [])
 
   useEffect(() => {
-    try {
-      pwRef.current = sessionStorage.getItem(PW_KEY) ?? ""
-    } catch {
-      /* storage blocked */
-    }
     fetchServices()
     const interval = setInterval(() => fetchServices(), 60_000) // refresh every 60s
     return () => clearInterval(interval)
@@ -461,23 +350,8 @@ export function StatusDashboard() {
     fetchServices()
   }
 
-  const unlock = async (pw: string) => {
-    const res = await fetchServices(pw)
-    if (res?.privateUnlocked) {
-      pwRef.current = pw
-      try {
-        sessionStorage.setItem(PW_KEY, pw)
-      } catch {
-        /* ignore */
-      }
-      return true
-    }
-    return false
-  }
-
   const services = data?.services ?? []
   const publicServices = services.filter((s) => !s.is_private)
-  const privateServices = services.filter((s) => s.is_private)
 
   const groups = publicServices.reduce<Record<string, Service[]>>((acc, svc) => {
     if (!acc[svc.group_name]) acc[svc.group_name] = []
@@ -540,17 +414,9 @@ export function StatusDashboard() {
           {publicServices.length === 0 && (
             <div className="rounded-xl border bg-card px-6 py-12 text-center text-muted-foreground">
               <p className="font-medium mb-1">No services configured</p>
-              <p className="text-sm">Add rows to the <code>status_services</code> table (see scripts/05-status-tables.sql).</p>
+              <p className="text-sm">Add services in content/status-services.ts.</p>
             </div>
           )}
-
-          <PrivateSection
-            services={privateServices}
-            count={data.privateCount}
-            configured={data.privateConfigured}
-            unlocked={data.privateUnlocked}
-            onUnlock={unlock}
-          />
 
           <p className="mt-10 text-center text-xs text-muted-foreground">
             Services are checked automatically every few minutes while this page is open.

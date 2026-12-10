@@ -1,23 +1,37 @@
 /* ── Services shown on /status ────────────────────────────────────────────────
-   When Supabase is connected, the list in the `status_services` table is used
-   (and every check is stored, which gives the history bars and uptime %).
+   This list is the single source of truth. When Supabase is connected, the
+   `status_services` table is synced to it (rows not listed here are switched
+   off) and every check is stored there, which gives the history bars and
+   uptime %. Without Supabase, /status checks these sites live instead.
 
-   This file is the BACKUP list: if Supabase isn't configured or can't be
-   reached, /status checks these sites live instead, so the page never breaks.
-   Keep it in sync with the public rows in the database. Private/client
-   services belong only in the database (behind the password).
+   Only my own products and sites belong here: client sites are not monitored
+   publicly.
    ──────────────────────────────────────────────────────────────────────────── */
 export type FallbackService = { name: string; url: string; group: string; description?: string; type?: "website" | "api" | "server" }
 
 export const fallbackServices: FallbackService[] = [
-  { name: "dhruvagrawat.com", url: "https://dhruvagrawat.com", group: "Personal", description: "Main portfolio site" },
-  { name: "www.dhruvagrawat.com", url: "https://www.dhruvagrawat.com", group: "Personal" },
-  { name: "convert.dhruvagrawat.com", url: "https://convert.dhruvagrawat.com", group: "Personal Tools" },
-  { name: "cook.dhruvagrawat.com", url: "https://cook.dhruvagrawat.com", group: "Personal Tools" },
-  { name: "love.dhruvagrawat.com", url: "https://love.dhruvagrawat.com", group: "Personal Tools" },
-  { name: "virus-checker.dhruvagrawat.com", url: "https://virus-checker.dhruvagrawat.com", group: "Personal Tools" },
-  { name: "quadcydle.com", url: "https://quadcydle.com", group: "Quadcydle" },
-  { name: "www.quadcydle.com", url: "https://www.quadcydle.com", group: "Quadcydle" },
-  { name: "app.applyo.app", url: "https://app.applyo.app", group: "Applyo", description: "Applyo App" },
-  { name: "www.applyo.app", url: "https://www.applyo.app", group: "Applyo" },
+  // Personal
+  { name: "dhruvagrawat.com", url: "https://www.dhruvagrawat.com", group: "Personal", description: "This website" },
+
+  // Products
+  { name: "Rolewire", url: "https://jobsearch.dhruvagrawat.com", group: "Products", description: "Job search from company career pages" },
+  { name: "Argos", url: "https://argos.dhruvagrawat.com", group: "Products", description: "3D-printing store with instant quotes" },
+  { name: "Cart Pool", url: "https://cartpool-one.vercel.app", group: "Products", description: "Group carts for Shopify" },
+  { name: "Applyo", url: "https://v0-applyo-app-dashboard.vercel.app", group: "Products", description: "AI job-application assistant" },
+  { name: "Voltbot", url: "https://dino.dhruvagrawat.com", group: "Products", description: "Neon-arcade runner game site" },
+
+  // Science & creative
+  { name: "TALOS", url: "https://talos.dhruvagrawat.com", group: "Science & creative", description: "Self-driving simulator" },
+  { name: "Kairos", url: "https://kairos.dhruvagrawat.com", group: "Science & creative", description: "Order-book terminal" },
+  { name: "Flybrain", url: "https://fly-brain-sim.vercel.app", group: "Science & creative", description: "Fruit-fly brain simulation" },
+  { name: "Sonolith", url: "https://sonos.dhruvagrawat.com", group: "Science & creative", description: "Audio visualizer" },
+
+  // Tools
+  { name: "Convert", url: "https://convert.dhruvagrawat.com", group: "Tools", description: "File converter" },
+  { name: "HookX", url: "https://virus-checker.dhruvagrawat.com", group: "Tools", description: "URL security scanner" },
+  { name: "Cook", url: "https://cook.dhruvagrawat.com", group: "Tools", description: "Recipes" },
+  { name: "Love", url: "https://love.dhruvagrawat.com", group: "Tools" },
+
+  // Studio
+  { name: "quadcydle.com", url: "https://www.quadcydle.com", group: "Quadcydle", description: "My studio's site" },
 ]
