@@ -6,6 +6,7 @@ export default defineBlog({
   description:
     "Hyprland 0.55 moved to Lua configs and hyprlang is being dropped. A side-by-side cheat sheet for binds, rules, exec-once and env, plus the hyprctl dispatch gotcha.",
   date: "2026-10-28",
+  coverImage: "/writing/hyprland-lua-config-migration.webp",
   category: "Linux Desktop",
   tags: ["Hyprland", "Lua", "Wayland", "Arch Linux", "Dotfiles"],
   body: `Hyprland 0.55 (May 2026) replaced the old \`hyprland.conf\` syntax ("hyprlang") with a Lua config. The old format still loads for now, but upstream has said it will be kept for only one or two releases after 0.55 and won't get any new features. Since 0.56 the example config ships in Lua only. If your dotfiles are still \`.conf\`, now is the time to move.

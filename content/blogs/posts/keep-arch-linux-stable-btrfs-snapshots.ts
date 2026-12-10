@@ -6,6 +6,7 @@ export default defineBlog({
   description:
     "Make Arch Linux dependable: Btrfs snapshots with Snapper and snap-pac, safe update habits, an LTS kernel fallback and arch-chroot recovery.",
   date: "2026-05-11",
+  coverImage: "/writing/keep-arch-linux-stable-btrfs-snapshots.webp",
   category: "Arch Linux",
   tags: ["Arch Linux", "Btrfs", "Snapper", "Linux", "System Administration"],
   body: `Arch has a reputation for breaking. In practice, most breakage comes from a handful of avoidable habits. With automatic filesystem snapshots and a few rules, Arch can be as dependable as any "stable" distro — and when something does go wrong, you roll back in a minute.

@@ -6,6 +6,7 @@ export default defineBlog({
   description:
     "Use ed25519 keys, ~/.ssh/config shortcuts, jump hosts and port forwarding like a pro — then harden your server's SSH daemon.",
   date: "2026-07-19",
+  coverImage: "/writing/ssh-tips-config-keys-tunnels.webp",
   category: "Linux",
   tags: ["Linux", "SSH", "Security", "DevOps", "Tips"],
   body: `SSH is the tool every developer uses daily and few people configure. A few minutes of setup turns \`ssh -i ~/.ssh/key.pem ubuntu@13.235.x.x -p 2222\` into \`ssh prod\` — and makes your servers much harder to break into.

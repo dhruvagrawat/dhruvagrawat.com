@@ -6,6 +6,7 @@ export default defineBlog({
   description:
     "How to find a beginner-friendly open source project, pick an issue, fork, branch, commit and open a pull request that maintainers actually want to merge.",
   date: "2026-04-05",
+  coverImage: "/writing/first-open-source-contribution.webp",
   category: "Open Source",
   tags: ["Open Source", "Git", "GitHub", "Career", "Beginners"],
   body: `Open source runs the world — Linux, Git, React, Node, Postgres, the browser you're reading this in. Contributing back is one of the best ways to get better as a developer: you read production code written by strangers, you get reviewed by experienced maintainers, and you build a public track record. Here's how to do it without the anxiety.

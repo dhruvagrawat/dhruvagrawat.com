@@ -6,6 +6,7 @@ export default defineBlog({
   description:
     "Install Arch Linux on a UEFI machine step by step — partitioning, pacstrap, bootloader, networking and your first user — with every command explained.",
   date: "2025-10-12",
+  coverImage: "/writing/install-arch-linux-guide.webp",
   category: "Arch Linux",
   tags: ["Arch Linux", "Linux", "Installation", "Tutorial"],
   body: `Installing Arch the manual way is the fastest way to actually understand how a Linux system fits together. It looks intimidating, but it's really just a dozen small steps done in order. This guide walks through a clean install on a modern **UEFI** laptop or desktop with a single disk.

@@ -122,7 +122,7 @@ export function PostList({ kind, posts }: { kind: PostKind; posts: PostLike[] })
           href={`${base}/${featured.slug}`}
           className="group mb-8 grid overflow-hidden rounded-3xl border bg-card transition-shadow hover:shadow-[0_30px_70px_-40px_rgba(0,0,0,0.45)] md:grid-cols-[1.1fr_1fr]"
         >
-          <div className="aspect-[16/10] md:aspect-auto md:min-h-[22rem]">
+          <div className="aspect-[16/10] overflow-hidden md:aspect-auto md:min-h-[22rem]">
             {cover(featured.coverImage) ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={cover(featured.coverImage)} alt="" className="h-full w-full object-cover" />
@@ -148,7 +148,7 @@ export function PostList({ kind, posts }: { kind: PostKind; posts: PostLike[] })
           {rest.map((p) => (
             <motion.li key={p.slug} layout initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
               <Link href={`${base}/${p.slug}`} className="group flex h-full flex-col overflow-hidden rounded-3xl border bg-card transition-all hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(0,0,0,0.4)]">
-                <div className="aspect-[16/9]">
+                <div className="aspect-[16/9] overflow-hidden">
                   {cover(p.coverImage) ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={cover(p.coverImage)} alt="" loading="lazy" className="h-full w-full object-cover" />

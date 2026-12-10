@@ -6,6 +6,7 @@ export default defineArticle({
   description:
     "A first-timer's guide to Kedarkantha, Brahmatal and Dayara Bugyal: altitude, duration, best months, what to pack and how to stay safe in the snow.",
   date: "2026-08-30",
+  coverImage: "/photography/web/IMG_20250205_100303.webp",
   updated: "2026-09-30",
   category: "Travel",
   tags: ["Travel", "Trekking", "Uttarakhand", "Snow", "Winter", "India"],

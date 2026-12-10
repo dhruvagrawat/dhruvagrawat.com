@@ -6,6 +6,7 @@ export default defineBlog({
   description:
     "Screen sharing black, empty or missing on Hyprland? Work through the portal chain step by step — packages, services, the WAYLAND_DISPLAY race, permissions and XWayland apps.",
   date: "2026-10-28",
+  coverImage: "/writing/fix-hyprland-screen-sharing.webp",
   category: "Linux Desktop",
   tags: ["Hyprland", "Wayland", "PipeWire", "xdg-desktop-portal", "Arch Linux"],
   body: `On Wayland, apps aren't allowed to read your screen directly, which is good for security and annoying when you need to share your screen in a call in five minutes. Sharing goes through a chain of services, and when any link is missing you get a black window, an empty picker, or a share button that does nothing.

@@ -6,6 +6,7 @@ export default defineBlog({
   description:
     "Set up a lock screen and idle timers on Hyprland: dim, lock, screen off and suspend with hypridle, a clean hyprlock config, lock-on-lid-close, and the Lua-era dpms fix.",
   date: "2026-10-28",
+  coverImage: "/writing/hyprlock-hypridle-setup.webp",
   category: "Linux Desktop",
   tags: ["Hyprland", "hyprlock", "hypridle", "Wayland", "Arch Linux"],
   body: `A fresh Hyprland install has no lock screen and never turns your display off. Walk away and anyone can use your session, and your laptop battery drains with the screen at full brightness. Two small tools from the Hyprland project fix this:

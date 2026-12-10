@@ -8,7 +8,7 @@ export const metadata: BlogMeta = {
   date: "2025-01-15",
   tags: ["Next.js", "React", "Web Dev"],
   readTime: 6,
-  coverImage: "/placeholder.svg?height=500&width=1000&text=Next.js+15",
+  coverImage: "/writing/getting-started-with-nextjs.webp",
 }
 
 export default function Content() {

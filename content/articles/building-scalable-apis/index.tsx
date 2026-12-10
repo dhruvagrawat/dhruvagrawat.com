@@ -8,7 +8,7 @@ export const metadata: ArticleMeta = {
   date: "2025-02-10",
   tags: ["Node.js", "PostgreSQL", "Backend", "APIs"],
   readTime: 8,
-  coverImage: "/placeholder.svg?height=500&width=1000&text=Scalable+APIs",
+  coverImage: "/writing/building-scalable-apis.webp",
   publication: "Personal",
 }
 

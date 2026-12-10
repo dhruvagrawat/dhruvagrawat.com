@@ -6,6 +6,7 @@ export default defineBlog({
   description:
     "An honest comparison of Hyprland, Sway and i3 — what tiling window managers are, who each suits, and a starter config to get going.",
   date: "2026-02-03",
+  coverImage: "/writing/tiling-window-managers-hyprland-sway-i3.webp",
   updated: "2026-10-28",
   category: "Linux Desktop",
   tags: ["Linux", "Hyprland", "Sway", "i3", "Window Manager", "Arch Linux"],

@@ -6,6 +6,7 @@ export default defineBlog({
   description:
     "Keep your .bashrc, .zshrc, git, Neovim and terminal configs in one git repo and symlink them anywhere with GNU Stow — set up a new Linux machine in minutes.",
   date: "2026-01-10",
+  coverImage: "/writing/dotfiles-gnu-stow-git.webp",
   category: "Tools",
   tags: ["Linux", "Dotfiles", "Git", "GNU Stow", "Productivity"],
   body: `"Dotfiles" are the hidden config files in your home folder — \`.bashrc\`, \`.gitconfig\`, \`~/.config/nvim\` and friends. Over time they become years of small improvements. Losing them with a laptop, or recreating them by hand on every server, is painful. The fix is simple: keep them in a git repo and let **GNU Stow** symlink them into place.

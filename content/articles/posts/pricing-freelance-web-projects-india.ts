@@ -6,6 +6,7 @@ export default defineArticle({
   description:
     "Hourly vs fixed vs value pricing, estimating projects, milestone payments, international clients, GST basics and retainers that stabilise income.",
   date: "2026-04-22",
+  coverImage: "/writing/pricing-freelance-web-projects-india.webp",
   category: "Freelancing",
   tags: ["Freelancing", "Pricing", "Agency", "India", "Business"],
   body: `Pricing is where most Indian freelancers leave the most money on the table. We compare ourselves to the cheapest bids on marketplaces, quote by gut feel, then spend weeks on "small changes" we never charged for. Here's a more deliberate approach.

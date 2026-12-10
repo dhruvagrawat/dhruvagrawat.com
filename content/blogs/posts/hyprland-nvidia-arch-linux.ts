@@ -6,6 +6,7 @@ export default defineBlog({
   description:
     "Run Hyprland on an NVIDIA GPU on Arch: picking nvidia-open vs nvidia-580xx, what's already enabled for you, the env vars that matter, suspend, and hybrid laptops.",
   date: "2026-10-28",
+  coverImage: "/writing/hyprland-nvidia-arch-linux.webp",
   category: "Linux Desktop",
   tags: ["Hyprland", "NVIDIA", "Arch Linux", "Wayland", "Linux"],
   body: `Most "Hyprland + NVIDIA" guides online were written in 2023 and are full of steps you no longer need — and a couple that now do harm. This is the setup I run today on an RTX 4050 laptop with Hyprland 0.56 and the \`nvidia-open\` driver, with every step checked against what current Arch packages actually do.

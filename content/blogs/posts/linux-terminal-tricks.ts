@@ -6,6 +6,7 @@ export default defineBlog({
   description:
     "Keyboard shortcuts, history tricks, brace expansion, xargs and more — practical Bash and Zsh tricks that make you much faster in the terminal.",
   date: "2025-11-24",
+  coverImage: "/writing/linux-terminal-tricks.webp",
   category: "Terminal",
   tags: ["Linux", "Terminal", "Bash", "Productivity", "Tips"],
   body: `Most time lost in the terminal isn't in the commands — it's in retyping, scrolling and fixing typos. These are the tricks I use every day. All of them work in Bash, and almost all in Zsh.

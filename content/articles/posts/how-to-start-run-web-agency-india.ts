@@ -6,6 +6,7 @@ export default defineArticle({
   description:
     "Lessons from co-founding a tech agency: picking a niche, finding clients, pricing, hiring, delivery, cash flow and the mistakes that sink agencies.",
   date: "2026-02-14",
+  coverImage: "/writing/how-to-start-run-web-agency-india.webp",
   category: "Agency",
   tags: ["Agency", "Freelancing", "Business", "Startups", "India"],
   body: `Co-founding an agency taught me more about business than any course could. Building websites turned out to be the easy part. Finding clients, pricing, keeping promises and getting paid on time — that's the actual job. This is the guide I wish I'd had at the start.

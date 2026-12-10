@@ -6,6 +6,7 @@ export default defineArticle({
   description:
     "A production security checklist for Next.js and Node.js: secrets, security headers and CSP, auth, server actions, validation and rate limiting.",
   date: "2026-03-18",
+  coverImage: "/writing/secure-nextjs-nodejs-production.webp",
   category: "Security",
   tags: ["Security", "Next.js", "Node.js", "DevOps", "Web Development"],
   body: `Next.js makes it easy to ship fast — and easy to ship something insecure without noticing, because server and client code live side by side. This is the checklist I run through before any client app goes live.

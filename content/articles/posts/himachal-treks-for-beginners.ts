@@ -6,6 +6,7 @@ export default defineArticle({
   description:
     "Triund, Kheerganga, Kareri Lake, Prashar Lake and Hampta Pass: a beginner's guide to Himachal treks with difficulty, seasons and packing tips.",
   date: "2025-11-15",
+  coverImage: "/photography/web/IMG_20250611_165200.webp",
   updated: "2026-09-30",
   category: "Travel",
   tags: ["Travel", "Trekking", "Himachal Pradesh", "Mountains", "India"],

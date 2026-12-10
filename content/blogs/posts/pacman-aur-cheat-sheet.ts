@@ -6,6 +6,7 @@ export default defineBlog({
   description:
     "Every pacman command you'll actually use, plus installing from the AUR safely with paru or yay, fixing keyring errors and rolling back packages.",
   date: "2025-11-02",
+  coverImage: "/writing/pacman-aur-cheat-sheet.webp",
   category: "Arch Linux",
   tags: ["Arch Linux", "pacman", "AUR", "Cheat Sheet"],
   body: `\`pacman\` looks cryptic because every operation is a single capital letter. Once you know the letters, it's one of the fastest package managers around. Here's everything I use, grouped by what you're trying to do.

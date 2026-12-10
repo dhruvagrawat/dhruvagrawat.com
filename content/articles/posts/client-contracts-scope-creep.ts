@@ -6,6 +6,7 @@ export default defineArticle({
   description:
     "What every web project contract needs, how to write a clear scope, and a change-request process that turns scope creep into paid work.",
   date: "2026-06-09",
+  coverImage: "/writing/client-contracts-scope-creep.webp",
   category: "Agency",
   tags: ["Agency", "Freelancing", "Contracts", "Project Management", "Business"],
   body: `"Can you just add a small login system?" Every developer has heard a version of this a week before launch. Scope creep isn't caused by bad clients — it's caused by vague agreements. Clients genuinely don't know what's hard, and "website" means different things to different people. The fix is a clear contract and a friendly, boring process for changes.

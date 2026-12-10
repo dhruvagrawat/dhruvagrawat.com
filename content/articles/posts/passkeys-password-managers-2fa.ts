@@ -6,6 +6,7 @@ export default defineArticle({
   description:
     "How password managers, passkeys and the right kind of 2FA protect you — plus a 30-minute plan to lock down your email, bank and work accounts.",
   date: "2025-12-08",
+  coverImage: "/writing/passkeys-password-managers-2fa.webp",
   category: "Security",
   tags: ["Security", "Passkeys", "2FA", "Password Manager", "Privacy"],
   body: `Almost every account takeover I've helped clean up — a founder's email, a client's Instagram, a WordPress admin — came down to the same thing: a reused password that leaked from some other site. Attackers don't guess passwords any more; they take lists of billions of leaked email-and-password pairs and try them everywhere. This is called *credential stuffing*, and it works because people reuse passwords.

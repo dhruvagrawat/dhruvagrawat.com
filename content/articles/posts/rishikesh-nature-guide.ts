@@ -6,6 +6,7 @@ export default defineArticle({
   description:
     "The quieter side of Rishikesh: ghats at dawn, forest waterfalls, the Beatles Ashram, Kunjapuri sunrise and Rajaji National Park, plus when to go.",
   date: "2026-05-27",
+  coverImage: "/photography/web/IMG_20250208_142507.webp",
   updated: "2026-09-30",
   category: "Travel",
   tags: ["Travel", "Rishikesh", "Uttarakhand", "Nature", "India"],

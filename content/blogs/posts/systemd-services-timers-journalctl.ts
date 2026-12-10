@@ -6,6 +6,7 @@ export default defineBlog({
   description:
     "Run your app as a systemd service that restarts on crash, replace cron with systemd timers, and read logs with journalctl. Copy-paste unit files included.",
   date: "2026-03-01",
+  coverImage: "/writing/systemd-services-timers-journalctl.webp",
   category: "Linux",
   tags: ["Linux", "systemd", "DevOps", "Servers", "Tutorial"],
   body: `If you deploy anything to a Linux server — a Node API, a Python worker, a bot — you'll eventually want it to start on boot, restart when it crashes and keep its logs somewhere sensible. That's exactly what systemd does, and you only need three pieces of it: **services**, **timers** and **journalctl**.

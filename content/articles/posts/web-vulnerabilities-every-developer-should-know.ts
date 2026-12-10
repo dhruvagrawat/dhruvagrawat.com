@@ -6,6 +6,7 @@ export default defineArticle({
   description:
     "Broken access control, injection, XSS, CSRF, SSRF, leaked secrets and more — how each attack works and how to fix it, with code examples.",
   date: "2026-01-26",
+  coverImage: "/writing/web-vulnerabilities-every-developer-should-know.webp",
   category: "Security",
   tags: ["Security", "OWASP", "Web Development", "Node.js", "Best Practices"],
   body: `The OWASP Top 10 has listed roughly the same families of bugs for over a decade — because developers keep writing them. None of them need exotic knowledge to prevent. Here are the eight I see most often when auditing client codebases, how they're exploited, and what to do instead.

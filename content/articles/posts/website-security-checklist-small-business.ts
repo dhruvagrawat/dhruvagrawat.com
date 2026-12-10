@@ -6,6 +6,7 @@ export default defineArticle({
   description:
     "A plain-English, 20-point security checklist for small business websites: HTTPS, updates, backups, logins, headers and what to do if hacked.",
   date: "2025-10-20",
+  coverImage: "/writing/website-security-checklist-small-business.webp",
   category: "Security",
   tags: ["Security", "Web Security", "Small Business", "Checklist", "WordPress"],
   body: `Most small business sites aren't hacked by a genius targeting them personally. They're hit by bots scanning millions of sites for one old plugin, one reused password or one exposed admin panel. The good news: the defences against that are boring, cheap and mostly one-time work.

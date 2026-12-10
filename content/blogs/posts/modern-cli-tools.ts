@@ -6,6 +6,7 @@ export default defineBlog({
   description:
     "ripgrep, fd, bat, eza, fzf, zoxide and more — faster, friendlier replacements for grep, find, cat and ls, with install commands and config.",
   date: "2025-12-15",
+  coverImage: "/writing/modern-cli-tools.webp",
   category: "Tools",
   tags: ["Linux", "CLI", "Tools", "Productivity", "Open Source"],
   body: `The classic Unix tools are brilliant, but many were designed in the 1970s. A new generation — mostly written in Rust and Go — keeps the same ideas while being faster, colourful and sensible by default. These are the ones that earned a permanent place on my machines.

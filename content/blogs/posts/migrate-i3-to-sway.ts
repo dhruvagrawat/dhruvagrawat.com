@@ -6,6 +6,7 @@ export default defineBlog({
   description:
     "Move your i3 setup to Sway on Arch without starting over: what carries over unchanged, what to rewrite (outputs, input, for_window), and the Wayland replacement for every X11 tool.",
   date: "2026-10-28",
+  coverImage: "/writing/migrate-i3-to-sway.webp",
   category: "Linux Desktop",
   tags: ["Sway", "i3", "Wayland", "Arch Linux", "Window Manager"],
   body: `Sway is a Wayland compositor built to accept i3's config format, so moving over is mostly a matter of copying one file. What actually takes time is the *surrounding* tools: xrandr, feh, picom, xclip, i3lock. None of them work on Wayland, and each one has a replacement.
