@@ -68,6 +68,11 @@ export type MusicMeta = {
   coverImage?: string
   audioUrl?: string
   date: string
+  /** tempo and key, shown on the release card */
+  bpm?: number
+  musicalKey?: string
+  /** one line about the track */
+  blurb?: string
 }
 
 /** Groups on /projects, shown in this order. */

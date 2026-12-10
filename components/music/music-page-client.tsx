@@ -1,12 +1,11 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
-import { Disc3, Headphones, Power } from "lucide-react"
+import { Disc3, Headphones, Pause, Play, Power } from "lucide-react"
 import type { MusicMeta } from "@/content/types"
 import type { DJEngine } from "./edm/engine"
-import { DJBooth } from "./edm/dj-booth"
+import { DJBooth, type DeckLoad } from "./edm/dj-booth"
 import { Crowd } from "./edm/crowd"
-import { MusicCard } from "./music-card"
 import { MusicPlayer } from "./music-player"
 
 export function MusicPageClient({ tracks }: { tracks: MusicMeta[] }) {
@@ -15,6 +14,7 @@ export function MusicPageClient({ tracks }: { tracks: MusicMeta[] }) {
   const [booting, setBooting] = useState(false)
   const [currentTrack, setCurrentTrack] = useState<MusicMeta | null>(null)
   const [autoPlay, setAutoPlay] = useState(false)
+  const [deckLoad, setDeckLoad] = useState<DeckLoad | null>(null)
   const getEngine = useCallback(() => engineRef.current, [])
 
   // The whole site switches to club mode while you're on this page.
@@ -38,6 +38,14 @@ export function MusicPageClient({ tracks }: { tracks: MusicMeta[] }) {
     setPowered(true)
     setBooting(false)
   }
+
+  const toDeck = async (t: MusicMeta, deck: "A" | "B") => {
+    if (!t.audioUrl) return
+    if (!engineRef.current) await powerOn()
+    setDeckLoad({ deck, name: t.title, url: t.audioUrl, n: Date.now() })
+    document.querySelector('[aria-label="DJ booth"]')?.scrollIntoView({ behavior: "smooth", block: "start" })
+  }
+  const fmt = (s?: number) => (s ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}` : "")
 
   return (
     <div className="relative -mx-6 px-4 sm:px-6">
@@ -69,7 +77,7 @@ export function MusicPageClient({ tracks }: { tracks: MusicMeta[] }) {
       </header>
 
       <section aria-label="DJ booth" className={`relative mx-auto mt-12 max-w-6xl transition-opacity ${powered ? "" : "pointer-events-none opacity-40 blur-[1px]"}`}>
-        <DJBooth engine={getEngine} />
+        <DJBooth engine={getEngine} load={deckLoad} />
       </section>
 
       <section aria-label="Crowd" className="relative mx-auto mt-6 max-w-6xl">
@@ -82,7 +90,7 @@ export function MusicPageClient({ tracks }: { tracks: MusicMeta[] }) {
             <p className="font-mono text-[11px] uppercase tracking-[0.4em] text-[#22d3ee]">Original productions</p>
             <h2 className="edm-title mt-2 text-5xl font-black italic tracking-tighter sm:text-6xl">Releases</h2>
           </div>
-          <p className="max-w-sm text-sm text-white/60">EDM I make in the studio: big room, future bass, melodic techno. New drops land here first.</p>
+          <p className="max-w-sm text-sm text-white/60">UK garage, house and breaks with chopped-up vocal hooks. Play them here, or throw them on a deck and mix them.</p>
         </div>
 
         {tracks.length === 0 ? (
@@ -102,19 +110,59 @@ export function MusicPageClient({ tracks }: { tracks: MusicMeta[] }) {
             ))}
           </div>
         ) : (
-          <div className="music-grid mt-8">
-            {tracks.map((t) => (
-              <MusicCard
-                key={t.slug}
-                music={t}
-                isPlaying={currentTrack?.slug === t.slug}
-                onClick={() => {
-                  setCurrentTrack(t)
-                  setAutoPlay(true)
-                }}
-              />
-            ))}
-          </div>
+          <ol className="mt-8 grid gap-4 lg:grid-cols-3">
+            {tracks.map((t, i) => {
+              const playing = currentTrack?.slug === t.slug
+              return (
+                <li key={t.slug} className="edm-panel group flex flex-col overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCurrentTrack(playing ? null : t)
+                      setAutoPlay(!playing)
+                    }}
+                    className="relative block aspect-square overflow-hidden text-left"
+                    aria-label={`${playing ? "Stop" : "Play"} ${t.title}`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={t.coverImage} alt="" className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" loading={i ? "lazy" : "eager"} />
+                    <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/30">
+                      <span
+                        className={`flex size-16 items-center justify-center rounded-full text-black transition-all ${playing ? "scale-100 opacity-100" : "scale-90 opacity-0 group-hover:scale-100 group-hover:opacity-100"}`}
+                        style={{ background: "linear-gradient(90deg,#ff2bd6,#22d3ee)", boxShadow: "0 0 30px rgba(255,43,214,.6)" }}
+                      >
+                        {playing ? <Pause className="size-6 fill-current" /> : <Play className="ml-1 size-6 fill-current" />}
+                      </span>
+                    </span>
+                    <span className="absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white backdrop-blur">
+                      {String(i + 1).padStart(2, "0")} · {fmt(t.duration)}
+                    </span>
+                  </button>
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="text-2xl font-black italic leading-tight tracking-tight text-white">{t.title}</h3>
+                    <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.2em] text-[#22d3ee]">
+                      {[t.bpm && `${t.bpm} BPM`, t.musicalKey, t.tags[0]].filter(Boolean).join(" · ")}
+                    </p>
+                    {t.blurb && <p className="mt-3 flex-1 text-sm leading-relaxed text-white/65">{t.blurb}</p>}
+                    <div className="mt-5 flex items-center gap-2">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">Mix it</span>
+                      {(["A", "B"] as const).map((d) => (
+                        <button
+                          key={d}
+                          type="button"
+                          onClick={() => toDeck(t, d)}
+                          className="rounded-lg border px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-white/10"
+                          style={{ borderColor: d === "A" ? "#ff2bd6" : "#22d3ee" }}
+                        >
+                          Deck {d}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </li>
+              )
+            })}
+          </ol>
         )}
       </section>
 

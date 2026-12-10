@@ -310,7 +310,9 @@ function DeckPanel({
   )
 }
 
-export function DJBooth({ engine, onPad }: { engine: () => DJEngine | null; onPad?: (id: string) => void }) {
+export type DeckLoad = { deck: DeckId; name: string; url: string; n: number }
+
+export function DJBooth({ engine, onPad, load }: { engine: () => DJEngine | null; onPad?: (id: string) => void; load?: DeckLoad | null }) {
   const [a, setA] = useState<DeckUI>(() => freshDeck(PRESETS[0].id))
   const [b, setB] = useState<DeckUI>(() => freshDeck(PRESETS[1].id))
   const [xf, setXf] = useState(0.5)
@@ -324,6 +326,23 @@ export function DJBooth({ engine, onPad }: { engine: () => DJEngine | null; onPa
   useEffect(() => {
     engine()?.setReverb(fx.verb)
   }, [engine, fx.verb])
+
+  // a release loaded from the list below the booth
+  useEffect(() => {
+    const eng = engine()
+    if (!load || !eng) return
+    let cancelled = false
+    eng
+      .loadFile(load.deck, { name: load.name, url: load.url })
+      .then(() => {
+        if (cancelled) return
+        ;(load.deck === "A" ? setA : setB)((d) => ({ ...d, file: load.name, pitch: 1 }))
+      })
+      .catch(() => alert("Couldn't load that track."))
+    return () => {
+      cancelled = true
+    }
+  }, [engine, load])
 
   const hit = (id: string) => {
     engine()?.pad(id)

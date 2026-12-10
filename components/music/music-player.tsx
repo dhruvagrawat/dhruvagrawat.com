@@ -41,7 +41,11 @@ export function MusicPlayer({
 
   useEffect(() => {
     const audio = audioRef.current
-    if (!audio || !currentTrack) return
+    if (!audio) return
+    if (!currentTrack) {
+      audio.pause()
+      return
+    }
 
     audio.src = currentTrack.audioUrl ?? ""
     audio.load()
