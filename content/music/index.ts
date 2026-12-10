@@ -1,20 +1,18 @@
 import type { MusicMeta } from "@/content/types"
 
-// ── Add each track here ───────────────────────────────────────────────────
-export const allMusic: MusicMeta[] = [
-  {
-    slug: "midnight-serenity",
-    title: "Midnight Serenity",
-    artist: "Dhruv Agrawat",
-    album: "Midnight Sessions",
-    tags: ["Lofi", "Instrumental", "Relaxing"],
-    duration: 180,
-    coverImage: "/placeholder.svg?height=500&width=500&text=Midnight+Serenity",
-    audioUrl: "/placeholder.mp3",
-    date: "2025-01-05",
-  },
-  // add more tracks here
-]
+// ── Add each release here ─────────────────────────────────────────────────
+// Put audio in public/music/<slug>.mp3 and cover art in public/music/<slug>.webp:
+// {
+//   slug: "my-track",
+//   title: "My Track",
+//   artist: "Dhruv Agrawat",
+//   tags: ["EDM", "Big Room"],
+//   duration: 214,
+//   coverImage: "/music/my-track.webp",
+//   audioUrl: "/music/my-track.mp3",
+//   date: "2026-12-10",
+// },
+export const allMusic: MusicMeta[] = []
 
 export function getMusicBySlug(slug: string): MusicMeta | undefined {
   return allMusic.find((m) => m.slug === slug)

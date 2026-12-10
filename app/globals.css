@@ -335,3 +335,92 @@ html.lenis, html.lenis body { height: auto; }
   font-family: ui-monospace, monospace;
 }
 .readme sub { font-size: 0.8em; color: var(--muted-foreground); }
+
+/* ── /music: club mode ─────────────────────────────────────────────────── */
+html.edm {
+  color-scheme: dark;
+  --background: #07050d;
+  --foreground: #f5f3ff;
+  --muted-foreground: rgba(255, 255, 255, 0.6);
+  --primary: #ff2bd6;
+  --border: rgba(255, 255, 255, 0.12);
+  --grain-opacity: 0;
+}
+html.edm body { background: #07050d; color: #f5f3ff; }
+.edm-backdrop {
+  background:
+    radial-gradient(60% 45% at 15% 0%, rgba(255, 43, 214, 0.28), transparent 70%),
+    radial-gradient(55% 40% at 85% 5%, rgba(34, 211, 238, 0.22), transparent 70%),
+    radial-gradient(80% 50% at 50% 110%, rgba(124, 58, 237, 0.25), transparent 70%),
+    linear-gradient(transparent 0 calc(100% - 1px), rgba(255, 255, 255, 0.04) 0) 0 0 / 100% 48px,
+    #07050d;
+}
+.edm-title {
+  background: linear-gradient(100deg, #ff2bd6 10%, #a78bfa 45%, #22d3ee 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 28px rgba(255, 43, 214, 0.35));
+}
+.edm-panel {
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(170deg, rgba(28, 22, 44, 0.85), rgba(10, 8, 18, 0.92));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+}
+.edm-power {
+  background: linear-gradient(90deg, #ff2bd6, #22d3ee);
+  box-shadow: 0 0 40px rgba(255, 43, 214, 0.5);
+  animation: edm-pulse 1.6s ease-in-out infinite;
+}
+.edm-power:disabled { opacity: 0.7; animation: none; }
+.edm-mini {
+  display: grid; place-items: center;
+  width: 1.75rem; height: 1.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff; font-family: var(--font-mono, monospace);
+}
+.edm-mini:hover { border-color: rgba(255, 255, 255, 0.4); }
+@keyframes edm-spin { to { transform: rotate(360deg); } }
+@keyframes edm-pulse { 50% { box-shadow: 0 0 70px rgba(34, 211, 238, 0.6); transform: scale(1.03); } }
+
+/* range inputs: horizontal (pitch, crossfader) and vertical channel faders */
+.edm-range, .edm-fader { appearance: none; -webkit-appearance: none; background: transparent; cursor: pointer; }
+.edm-range::-webkit-slider-runnable-track { height: 6px; border-radius: 9999px; background: rgba(255, 255, 255, 0.12); }
+.edm-range::-moz-range-track { height: 6px; border-radius: 9999px; background: rgba(255, 255, 255, 0.12); }
+.edm-range::-webkit-slider-thumb {
+  -webkit-appearance: none; margin-top: -7px; width: 20px; height: 20px; border-radius: 6px;
+  background: var(--c, #fff); box-shadow: 0 0 12px var(--c, #fff);
+}
+.edm-range::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 6px; background: var(--c, #fff); box-shadow: 0 0 12px var(--c, #fff); }
+.edm-xfader::-webkit-slider-thumb { width: 34px; height: 24px; margin-top: -9px; background: linear-gradient(90deg, #ff2bd6, #22d3ee); box-shadow: 0 0 16px #a78bfa; }
+.edm-xfader::-moz-range-thumb { width: 34px; height: 24px; background: linear-gradient(90deg, #ff2bd6, #22d3ee); box-shadow: 0 0 16px #a78bfa; }
+
+.edm-fader { writing-mode: vertical-lr; direction: rtl; width: 28px; }
+.edm-fader::-webkit-slider-runnable-track {
+  width: 6px; border-radius: 9999px;
+  background: linear-gradient(to top, var(--c) var(--v), rgba(255, 255, 255, 0.12) var(--v));
+}
+.edm-fader::-moz-range-track { width: 6px; border-radius: 9999px; background: rgba(255, 255, 255, 0.12); }
+.edm-fader::-moz-range-progress { width: 6px; border-radius: 9999px; background: var(--c); }
+.edm-fader::-webkit-slider-thumb {
+  -webkit-appearance: none; margin-left: -11px; width: 28px; height: 14px; border-radius: 4px;
+  background: #e5e7eb; box-shadow: 0 0 10px var(--c), inset 0 -2px 0 rgba(0, 0, 0, 0.3);
+}
+.edm-fader::-moz-range-thumb { width: 28px; height: 14px; border: 0; border-radius: 4px; background: #e5e7eb; box-shadow: 0 0 10px var(--c); }
+
+.edm-shout {
+  font-weight: 900; font-style: italic; letter-spacing: -0.04em; color: #fff;
+  text-shadow: 0 0 20px #ff2bd6, 0 0 40px #22d3ee;
+  animation: edm-shout 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes edm-shout {
+  0% { transform: scale(0.4); opacity: 0; }
+  25% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .edm-power, .edm-shout { animation: none; }
+}

@@ -18,8 +18,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${track.title} — Music`,
     description: `${track.title}${track.album ? ` from ${track.album}` : ""} by ${track.artist ?? "Dhruv Agrawat"}.`,
     alternates: { canonical: `/music/${track.slug}` },
-    // placeholder track — hidden from search until real audio is added
-    robots: { index: false, follow: true },
   }
 }
 
