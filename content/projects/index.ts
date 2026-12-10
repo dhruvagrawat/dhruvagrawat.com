@@ -107,6 +107,7 @@ Payments sit behind a provider interface so the gateway can be swapped without t
   {
     slug: "cartpool",
     title: "Cart Pool",
+    featured: true,
     category: "products",
     year: "2026",
     startDate: "2026-11-18",
@@ -139,7 +140,6 @@ It's at v0.1: a first draft ready for dev-store testing.`,
     slug: "applyo",
     title: "Applyo",
     category: "products",
-    featured: true,
     year: "2025 – now",
     startDate: "2025-11-08",
     status: "Active",
@@ -229,6 +229,7 @@ Built with Next.js 16 and React 19 on Supabase (Postgres, auth and storage), wit
     technologies: ["Python", "NumPy", "Numba", "Next.js", "WebGL", "TypeScript"],
     liveUrl: "https://fly-brain-sim.vercel.app",
     githubUrl: `${GH}/fly-brain-sim`,
+    links: [{ label: "Build log", href: "/blogs/simulating-fruit-fly-brain-in-browser" }],
     coverImage: "/projects/flybrain/cover.webp",
     video: "/projects/flybrain/demo.mp4",
     highlights: [
@@ -265,6 +266,7 @@ The science comes from the FlyWire connectome (Dorkenwald et al. and Schlegel et
     technologies: ["WebGL", "GLSL", "Web Audio API", "Canvas", "Next.js", "TypeScript"],
     liveUrl: "https://sonos.dhruvagrawat.com",
     githubUrl: `${GH}/sonolith`,
+    links: [{ label: "Build log", href: "/blogs/sonolith-audio-visualizer-webgl" }],
     repoPrivate: true,
     coverImage: "/projects/sonolith/cover.webp",
     video: "/projects/sonolith/demo.mp4",
@@ -286,6 +288,7 @@ Graph Lab and Formula Lab take formulas you type, from polar butterflies to a Ma
   {
     slug: "kairos",
     title: "Kairos",
+    featured: true,
     category: "research",
     year: "2026",
     startDate: "2026-12-01",
@@ -296,6 +299,7 @@ Graph Lab and Formula Lab take formulas you type, from polar butterflies to a Ma
     technologies: ["TypeScript", "Vite", "WebSockets", "Canvas", "Vitest"],
     liveUrl: "https://kairos.dhruvagrawat.com",
     githubUrl: `${GH}/kairos`,
+    links: [{ label: "Build log", href: "/blogs/kairos-hft-order-book-terminal-zero-backend" }, { label: "The maths", href: "/articles/reading-the-order-book-microstructure-explained" }],
     coverImage: "/projects/kairos/cover.webp",
     video: "/projects/kairos/demo.mp4",
     highlights: [
@@ -319,6 +323,7 @@ Graph Lab and Formula Lab take formulas you type, from polar butterflies to a Ma
     technologies: ["Rust", "WebAssembly", "JavaScript", "three.js", "Node.js", "WebSockets", "Leaflet", "YOLO", "FastAPI"],
     liveUrl: "https://talos.dhruvagrawat.com",
     githubUrl: `${GH}/TALOS`,
+    links: [{ label: "Build log", href: "/blogs/building-talos-self-driving-from-phone-cameras" }, { label: "How it sees", href: "/articles/talos-pixels-to-metres-camera-only-driving" }],
     coverImage: "/projects/talos/cover.webp",
     video: "/projects/talos/demo.mp4",
     galleryUrls: ["jaywalk", "night", "bigmap", "app", "camera"].map((m) => `/projects/talos/${m}.mp4`),
@@ -541,7 +546,6 @@ Graph Lab and Formula Lab take formulas you type, from polar butterflies to a Ma
     slug: "nakime-volt",
     title: "Nakime Volt",
     category: "open-source",
-    featured: true,
     year: "2026",
     startDate: "2026-05-12",
     status: "Active",
@@ -628,6 +632,7 @@ Graph Lab and Formula Lab take formulas you type, from polar butterflies to a Ma
   {
     slug: "hookx",
     title: "HookX",
+    featured: true,
     category: "tools",
     year: "2025",
     startDate: "2025-12-02",
@@ -823,7 +828,11 @@ export const projectExtras: Record<string, () => Promise<{ default: ComponentTyp
   // "my-project": () => import("./my-project"),
 }
 
-export const featuredProjects = allProjects.filter((p) => p.featured)
+/** The home-page showcase, most interesting first. */
+const SHOWCASE_ORDER = ["talos", "flybrain", "sonolith", "kairos", "rolewire", "argos", "voltbot", "cartpool", "hookx"]
+export const featuredProjects = allProjects
+  .filter((p) => p.featured)
+  .sort((a, b) => (SHOWCASE_ORDER.indexOf(a.slug) + 1 || 99) - (SHOWCASE_ORDER.indexOf(b.slug) + 1 || 99))
 
 /** Categories that have at least one project, in display order, with their projects. */
 export const projectGroups = PROJECT_CATEGORIES.map((c) => ({

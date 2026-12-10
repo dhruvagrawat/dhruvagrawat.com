@@ -9,8 +9,12 @@ import secureNextjsNodejsProduction from "./secure-nextjs-nodejs-production"
 import webVulnerabilitiesEveryDeveloperShouldKnow from "./web-vulnerabilities-every-developer-should-know"
 import websiteSecurityChecklistSmallBusiness from "./website-security-checklist-small-business"
 import winterSnowTreksUttarakhand from "./winter-snow-treks-uttarakhand"
+import talosPixelsToMetres from "./talos-pixels-to-metres-camera-only-driving"
+import readingTheOrderBook from "./reading-the-order-book-microstructure-explained"
 
 export const posts = [
+  readingTheOrderBook,
+  talosPixelsToMetres,
   clientContractsScopeCreep,
   himachalTreksForBeginners,
   howToStartRunWebAgencyIndia,

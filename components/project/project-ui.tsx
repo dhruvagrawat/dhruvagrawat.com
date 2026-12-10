@@ -86,8 +86,7 @@ export function ProjectButtons({ p, size = "md" }: { p: ProjectMeta; size?: "sm"
         <a
           key={l.href}
           href={l.href}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...(l.href.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
           title={l.private ? "Private repository: ask me for access" : undefined}
           className={`group/btn relative z-10 inline-flex items-center gap-1.5 rounded-full font-medium transition-colors ${pad} ${
             l.kind === "live" ? "bg-[var(--accent-project)] text-white hover:opacity-90" : "border bg-background/60 hover:bg-muted"
@@ -134,21 +133,18 @@ export function StatusBadge({ p }: { p: ProjectMeta }) {
   )
 }
 
-/** Screenshot, or a generated poster in the project's accent colour when there isn't one. */
+/** Screenshot, or a typeset poster in the project's accent colour when there isn't one. */
 export function ProjectCover({ p, className = "", eager = false }: { p: ProjectMeta; className?: string; eager?: boolean }) {
-  const badge = <StatusBadge p={p} />
-
   if (p.coverImage) {
     return (
-      <div className={`relative aspect-[16/9] overflow-hidden bg-muted ${className}`}>
+      <div className={`relative overflow-hidden bg-muted ${className}`}>
         <img
           src={p.coverImage}
           alt={`Screenshot of ${p.title}`}
           loading={eager ? "eager" : "lazy"}
           decoding="async"
-          className="size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          className="size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
         />
-        {badge}
       </div>
     )
   }
@@ -156,28 +152,21 @@ export function ProjectCover({ p, className = "", eager = false }: { p: ProjectM
   return (
     <div
       aria-hidden
-      className={`relative flex aspect-[16/9] items-end overflow-hidden p-6 ${className}`}
-      style={{
-        background:
-          "radial-gradient(120% 90% at 85% 10%, color-mix(in oklch, var(--accent-project) 55%, transparent), transparent 60%), linear-gradient(160deg, color-mix(in oklch, var(--accent-project) 22%, #0b0b0f), #0b0b0f)",
-      }}
+      className={`relative flex flex-col justify-between overflow-hidden p-5 sm:p-7 ${className}`}
+      style={{ background: "color-mix(in oklch, var(--accent-project) 14%, oklch(0.16 0.015 258))" }}
     >
-      <div
-        className="absolute inset-0 opacity-[0.14]"
-        style={{
-          backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
-          maskImage: "radial-gradient(ellipse at 70% 20%, #000 20%, transparent 75%)",
-        }}
-      />
-      <span className="absolute -right-4 -top-10 select-none font-display text-[11rem] leading-none text-white/10 transition-transform duration-700 group-hover:-translate-x-2">
-        {p.title.charAt(0)}
-      </span>
-      <div className="relative">
-        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/60">{categoryLabel(p)}</p>
-        <p className="mt-1 font-display text-3xl leading-tight text-white sm:text-4xl">{p.title}</p>
+      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-white/55">
+        <span>{categoryLabel(p)}</span>
+        <span>{projectYear(p)}</span>
       </div>
-      {badge}
+      <p className="font-display text-4xl leading-[0.95] text-white transition-transform duration-700 group-hover:translate-x-1 sm:text-5xl">
+        {p.title}
+        <span className="text-[var(--accent-project)]">.</span>
+      </p>
+      <div className="flex items-end justify-between gap-4">
+        <p className="line-clamp-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">{p.technologies.slice(0, 4).join("  ·  ")}</p>
+        <span className="h-px w-16 shrink-0 bg-[var(--accent-project)]" />
+      </div>
     </div>
   )
 }

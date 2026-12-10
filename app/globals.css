@@ -227,3 +227,111 @@ body::after {
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+/* ───────── Project READMEs, styled like GitHub's markdown (see lib/readme.ts) ───────── */
+.readme {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--foreground);
+  overflow-wrap: break-word;
+}
+.readme > *:first-child { margin-top: 0 !important; }
+.readme :is(p, ul, ol, blockquote, pre, table, details) { margin: 0 0 1rem; }
+.readme :is(h1, h2, h3, h4, h5, h6) {
+  position: relative;
+  margin: 1.75rem 0 1rem;
+  font-family: inherit;
+  font-weight: 600 !important;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  scroll-margin-top: 4.5rem;
+}
+.readme h1 { font-size: 2em; padding-bottom: 0.3em; border-bottom: 1px solid var(--border); }
+.readme h2 { font-size: 1.5em; padding-bottom: 0.3em; border-bottom: 1px solid var(--border); }
+.readme h3 { font-size: 1.25em; }
+.readme h4 { font-size: 1em; }
+.readme :is(h5, h6) { font-size: 0.875em; color: var(--muted-foreground); }
+.readme .readme-anchor {
+  position: absolute;
+  left: -1.1em;
+  padding-right: 0.3em;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.readme :is(h1, h2, h3, h4):hover .readme-anchor { opacity: 1; }
+.readme a { color: var(--accent-project, var(--primary)); text-decoration: none; }
+.readme a:hover { text-decoration: underline; }
+.readme :is(ul, ol) { padding-left: 2em; }
+.readme ul { list-style: disc; }
+.readme ol { list-style: decimal; }
+.readme li + li { margin-top: 0.25em; }
+.readme li > :is(ul, ol) { margin: 0.25em 0 0; }
+.readme li:has(> input[type="checkbox"]) { list-style: none; margin-left: -1.4em; }
+.readme strong { font-weight: 600; }
+.readme hr { height: 0.25em; margin: 1.5rem 0; border: 0; background: var(--border); }
+.readme blockquote {
+  padding: 0 1em;
+  color: var(--muted-foreground);
+  border-left: 0.25em solid var(--border);
+}
+.readme :not(pre) > code {
+  padding: 0.2em 0.4em;
+  font-size: 85%;
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--foreground) 9%, transparent);
+}
+.readme pre {
+  padding: 1rem;
+  overflow: auto;
+  font-size: 85%;
+  line-height: 1.45;
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  border: 1px solid var(--border);
+}
+.readme pre code { background: none; padding: 0; font-size: 100%; white-space: pre; }
+.readme table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow: auto;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.readme :is(th, td) { padding: 6px 13px; border: 1px solid var(--border); vertical-align: top; }
+.readme th { font-weight: 600; }
+.readme tr:nth-child(2n) { background: color-mix(in oklab, var(--foreground) 3%, transparent); }
+/* README tables that lay out images side by side */
+.readme table:has(img, video) { width: 100%; display: table; }
+.readme table:has(img, video) :is(td, th) { border: 0; padding: 6px; }
+.readme table:has(img, video) tr:nth-child(n) { background: none; }
+.readme :is(img, video) { max-width: 100%; height: auto; box-sizing: content-box; }
+.readme video, .readme p > img:only-child:not([src*="shields.io"]):not([src*="badge"]):not([src$=".svg"]) {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #000;
+}
+.readme video { display: inline-block; width: 100%; }
+.readme p:has(> a > img[src*="shields.io"]), .readme p:has(> img[src*="shields.io"]) { display: flex; flex-wrap: wrap; gap: 4px; }
+.readme [align="center"] { text-align: center; }
+.readme [align="center"] :is(img, video) { margin-inline: auto; }
+.readme img.readme-diagram {
+  width: 100%;
+  padding: 1.25rem;
+  border-radius: 10px;
+  background: oklch(0.175 0.016 258);
+  border: 1px solid var(--border);
+}
+.readme details { padding: 0.5rem 0.9rem; border: 1px solid var(--border); border-radius: 8px; }
+.readme summary { cursor: pointer; font-weight: 600; }
+.readme kbd {
+  padding: 2px 5px;
+  font-size: 11px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  font-family: ui-monospace, monospace;
+}
+.readme sub { font-size: 0.8em; color: var(--muted-foreground); }

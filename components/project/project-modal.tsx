@@ -1,18 +1,18 @@
 "use client"
 
 /* eslint-disable @next/next/no-img-element */
-import { useEffect, type ReactNode } from "react"
+import { useEffect, useRef, type ReactNode } from "react"
 import Link from "next/link"
 import * as Dialog from "@radix-ui/react-dialog"
 import { ArrowLeft, ArrowRight, ExternalLink, X } from "lucide-react"
 import type { ProjectMeta } from "@/content/types"
 import { projectYear } from "@/content/projects"
-import { ForkNote, ProjectButtons, ProjectMetaLine, TechList, accentStyle, categoryLabel } from "./project-ui"
+import { ForkNote, ProjectButtons, ProjectMetaLine, accentStyle, categoryLabel } from "./project-ui"
 import { LoopVideo, ProjectMedia, isVideo } from "./project-media"
 
 type Props = {
   p: ProjectMeta | null
-  /** the write-up, already rendered from Markdown on the server */
+  /** the README (or write-up), already rendered on the server */
   details?: ReactNode
   onClose: () => void
   onPrev: () => void
@@ -33,6 +33,12 @@ export function ProjectModal({ p, details, onClose, onPrev, onNext, position }: 
     return () => window.removeEventListener("keydown", onKey)
   }, [p, onPrev, onNext])
 
+  // each project opens at the top
+  const scroller = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (p) scroller.current?.scrollTo({ top: 0 })
+  }, [p])
+
   const facts = p
     ? ([
         ["Category", categoryLabel(p)],
@@ -47,28 +53,30 @@ export function ProjectModal({ p, details, onClose, onPrev, onNext, position }: 
   return (
     <Dialog.Root open={Boolean(p)} onOpenChange={(o) => !o && onClose()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
         <Dialog.Content
+          ref={scroller}
           aria-describedby={undefined}
-          className="fixed inset-0 z-50 overflow-y-auto overscroll-contain p-0 outline-none sm:p-6 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-bottom-4"
+          className="fixed inset-0 z-50 overflow-y-auto overscroll-contain p-0 outline-none sm:px-6 sm:py-8 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-bottom-4"
           onClick={(e) => e.target === e.currentTarget && onClose()}
         >
           {p && (
             <div
               key={p.slug}
               style={accentStyle(p)}
-              className="relative mx-auto max-w-5xl overflow-hidden bg-background shadow-2xl sm:rounded-[2rem] sm:border"
+              className="relative mx-auto max-w-[62rem] overflow-hidden bg-background shadow-2xl sm:rounded-2xl sm:border"
             >
               {/* top bar */}
-              <div className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b bg-background/85 px-4 py-2.5 backdrop-blur-xl sm:px-6">
-                <div className="flex items-center gap-1">
+              <div className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b bg-background/85 px-3 py-2 backdrop-blur-xl sm:px-5">
+                <div className="flex min-w-0 items-center gap-1">
                   <button type="button" onClick={onPrev} className="rounded-full p-2 hover:bg-muted" aria-label="Previous project">
                     <ArrowLeft className="size-4" />
                   </button>
                   <button type="button" onClick={onNext} className="rounded-full p-2 hover:bg-muted" aria-label="Next project">
                     <ArrowRight className="size-4" />
                   </button>
-                  <span className="ml-1 font-mono text-[11px] tracking-[0.18em] text-muted-foreground">{position}</span>
+                  <span className="ml-1 hidden font-mono text-[11px] tracking-[0.18em] text-muted-foreground sm:inline">{position}</span>
+                  <span className="ml-3 truncate font-display text-lg sm:ml-4">{p.title}</span>
                 </div>
                 <div className="flex items-center gap-1">
                   <Link
@@ -83,76 +91,62 @@ export function ProjectModal({ p, details, onClose, onPrev, onNext, position }: 
                 </div>
               </div>
 
-              {/* hero media */}
-              <ProjectMedia p={p} eager className="border-b" />
-
-              <div className="p-6 sm:p-10">
-                <header>
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                    <ProjectMetaLine p={p} />
-                    <ForkNote p={p} />
+              <div className="px-5 pb-10 pt-7 sm:px-10 sm:pt-10">
+                {/* header */}
+                <header className="grid gap-8 md:grid-cols-[1fr_13rem]">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                      <ProjectMetaLine p={p} />
+                      <ForkNote p={p} />
+                    </div>
+                    <Dialog.Title className="mt-3 font-display text-5xl leading-[0.95] sm:text-6xl">{p.title}</Dialog.Title>
+                    <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{p.description}</p>
+                    <div className="mt-6">
+                      <ProjectButtons p={p} />
+                    </div>
                   </div>
-                  <Dialog.Title className="mt-3 font-display text-5xl leading-[0.95] sm:text-6xl">{p.title}</Dialog.Title>
-                  <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground sm:text-xl">{p.description}</p>
-                  <div className="mt-7">
-                    <ProjectButtons p={p} />
-                  </div>
+                  <dl className="grid grid-cols-2 gap-x-6 gap-y-3 self-end text-sm md:grid-cols-1 md:border-l md:pl-6">
+                    {facts.map(([k, v]) => (
+                      <div key={k}>
+                        <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{k}</dt>
+                        <dd className="mt-0.5">{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 </header>
 
-                <div className="mt-12 grid gap-12 md:grid-cols-[1fr_14rem]">
-                  <div className="min-w-0 space-y-10">
-                    {p.highlights && p.highlights.length > 0 && (
-                      <section aria-label="Highlights">
-                        <h3 className="mb-5 font-mono text-[11px] uppercase tracking-[0.28em] text-muted-foreground">Highlights</h3>
-                        <ul className="grid gap-3 sm:grid-cols-2">
-                          {p.highlights.map((h) => (
-                            <li key={h} className="flex gap-3 rounded-2xl border bg-card p-4 leading-relaxed">
-                              <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-[var(--accent-project)]" />
-                              {h}
-                            </li>
-                          ))}
-                        </ul>
-                      </section>
-                    )}
-
-                    {details}
-
-                    {!p.highlights?.length && !details && (
-                      <p className="text-muted-foreground">A longer write-up for this one is coming soon.</p>
-                    )}
-                  </div>
-
-                  <aside className="space-y-8 md:border-l md:pl-8">
-                    <dl className="space-y-4 text-sm">
-                      {facts.map(([k, v]) => (
-                        <div key={k}>
-                          <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">{k}</dt>
-                          <dd className="mt-1">{v}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                    <div>
-                      <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Built with</p>
-                      <TechList items={p.technologies} />
-                    </div>
-                  </aside>
+                {/* the demo */}
+                <div className="mt-9 overflow-hidden rounded-xl border">
+                  <ProjectMedia p={p} eager aspect="aspect-[16/9]" />
                 </div>
 
+                <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">{p.technologies.join("  ·  ")}</p>
+
+                {p.highlights && p.highlights.length > 0 && (
+                  <section aria-label="At a glance" className="mt-10">
+                    <h3 className="mb-4 font-mono text-[11px] uppercase tracking-[0.28em] text-muted-foreground">At a glance</h3>
+                    <ol className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+                      {p.highlights.map((h, i) => (
+                        <li key={h} className="flex gap-3 border-t pt-4 leading-relaxed">
+                          <span className="font-mono text-xs text-[var(--accent-project)]">{String(i + 1).padStart(2, "0")}</span>
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+                )}
+
+                {details && <div className="mt-12">{details}</div>}
+
                 {p.galleryUrls && p.galleryUrls.length > 0 && (
-                  <section aria-label="Gallery" className="mt-14">
-                    <h3 className="mb-5 font-mono text-[11px] uppercase tracking-[0.28em] text-muted-foreground">Gallery</h3>
-                    <div className="columns-2 gap-4 sm:columns-3 [&>*]:mb-4">
+                  <section aria-label="Gallery" className="mt-12">
+                    <h3 className="mb-4 font-mono text-[11px] uppercase tracking-[0.28em] text-muted-foreground">More from {p.title}</h3>
+                    <div className="grid gap-4 sm:grid-cols-2">
                       {p.galleryUrls.map((url, j) =>
                         isVideo(url) ? (
-                          <LoopVideo key={url} src={url} className="w-full break-inside-avoid rounded-2xl border bg-black" />
+                          <LoopVideo key={url} src={url} className="aspect-video w-full rounded-xl border bg-black object-cover" />
                         ) : (
-                          <img
-                            key={url}
-                            src={url}
-                            alt={`${p.title}, screenshot ${j + 1}`}
-                            loading="lazy"
-                            className="w-full break-inside-avoid rounded-2xl border bg-muted"
-                          />
+                          <img key={url} src={url} alt={`${p.title}, screenshot ${j + 1}`} loading="lazy" className="w-full rounded-xl border bg-muted" />
                         )
                       )}
                     </div>

@@ -2,26 +2,36 @@
 
 import { useEffect, useRef } from "react"
 import type { ProjectMeta } from "@/content/types"
-import { ProjectCover, StatusBadge } from "./project-ui"
+import { ProjectCover } from "./project-ui"
 
 export const isVideo = (url: string) => /\.(mp4|webm)$/i.test(url)
+
+const reducedMotion = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches
+
+/** Play a muted clip while it's on screen and pause it when it isn't. Returns a cleanup. */
+export function autoplayWhenVisible(v: HTMLVideoElement, threshold = 0.25) {
+  if (reducedMotion()) return () => {}
+  // autoplay is only allowed for muted video, and React doesn't always reflect `muted` before play()
+  v.muted = true
+  v.defaultMuted = true
+  v.playsInline = true
+  const io = new IntersectionObserver(
+    ([e]) => {
+      if (e.isIntersecting) {
+        if (v.preload === "none") v.preload = "auto"
+        v.play().catch(() => {})
+      } else v.pause()
+    },
+    { threshold }
+  )
+  io.observe(v)
+  return () => io.disconnect()
+}
 
 /** A silent looping clip that only plays while it's on screen, and stays on its poster for reduced-motion users. */
 export function LoopVideo({ src, poster, className = "", eager = false }: { src: string; poster?: string; className?: string; eager?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null)
-  useEffect(() => {
-    const v = ref.current
-    if (!v || matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) v.play().catch(() => {})
-        else v.pause()
-      },
-      { threshold: 0.35 }
-    )
-    io.observe(v)
-    return () => io.disconnect()
-  }, [])
+  useEffect(() => (ref.current ? autoplayWhenVisible(ref.current) : undefined), [src])
   return (
     <video
       ref={ref}
@@ -30,7 +40,8 @@ export function LoopVideo({ src, poster, className = "", eager = false }: { src:
       muted
       loop
       playsInline
-      preload={eager ? "auto" : "none"}
+      // without a poster, load the first frame so the box isn't empty
+      preload={eager ? "auto" : poster ? "none" : "metadata"}
       aria-hidden
       className={className}
     />
@@ -38,17 +49,26 @@ export function LoopVideo({ src, poster, className = "", eager = false }: { src:
 }
 
 /** The project's demo clip when it has one, otherwise its screenshot or generated poster. */
-export function ProjectMedia({ p, className = "", eager = false }: { p: ProjectMeta; className?: string; eager?: boolean }) {
-  if (!p.video) return <ProjectCover p={p} className={className} eager={eager} />
+export function ProjectMedia({
+  p,
+  className = "",
+  eager = false,
+  aspect = "aspect-[16/10]",
+}: {
+  p: ProjectMeta
+  className?: string
+  eager?: boolean
+  aspect?: string
+}) {
+  if (!p.video) return <ProjectCover p={p} className={`${aspect} ${className}`} eager={eager} />
   return (
-    <div className={`relative aspect-[16/9] overflow-hidden bg-muted ${className}`}>
+    <div className={`relative overflow-hidden bg-muted ${aspect} ${className}`}>
       <LoopVideo
         src={p.video}
         poster={p.coverImage}
         eager={eager}
-        className="size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        className="size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
       />
-      <StatusBadge p={p} />
     </div>
   )
 }

@@ -6,7 +6,8 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react"
 import { DATA } from "@/data/resume"
 import { personRef } from "@/lib/person"
 import { allProjects, getProjectBySlug, projectExtras, projectYear } from "@/content/projects"
-import { Markdown } from "@/components/writing/markdown"
+import { ProjectReadme } from "@/components/project/project-readme"
+import { projectReadme } from "@/lib/readme"
 import { LoopVideo, ProjectMedia } from "@/components/project/project-media"
 import { ForkNote, ProjectButtons, ProjectMetaLine, TechList, accentStyle, categoryLabel } from "@/components/project/project-ui"
 
@@ -97,16 +98,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </section>
           )}
 
-          {p.details && (
-            <Markdown
-              source={p.details}
-              className="prose prose-lg max-w-none text-foreground dark:prose-invert prose-p:text-foreground/85 prose-li:text-foreground/85 prose-headings:font-display prose-headings:font-normal prose-a:text-[var(--accent-project)]"
-            />
-          )}
+          <ProjectReadme p={p} />
 
           {Extra && <Extra />}
 
-          {!p.highlights?.length && !p.details && !Extra && (
+          {!p.highlights?.length && !p.details && !projectReadme(p.slug) && !Extra && (
             <p className="text-muted-foreground">A full write-up for this project is coming soon.</p>
           )}
         </div>

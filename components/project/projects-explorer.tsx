@@ -1,12 +1,17 @@
 "use client"
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
-import { Search, X } from "lucide-react"
+import { ChevronDown, Search, X } from "lucide-react"
 import type { ProjectMeta } from "@/content/types"
 import { ProjectCard } from "./project-card"
 import { ProjectModal } from "./project-modal"
 
 type Group = { id: string; label: string; blurb: string; projects: ProjectMeta[] }
+
+/** sections with a wide lead project and two columns; every other section is a denser three-column index */
+const FEATURE_SECTIONS = new Set(["products", "research"])
+/** sections folded away behind a toggle when everything is listed */
+const FOLDED_SECTIONS = new Set(["portfolios"])
 
 /** Category chips + search over every project. With no filter it shows each category as its own section. */
 export function ProjectsExplorer({ groups, details }: { groups: Group[]; details: Record<string, ReactNode> }) {
@@ -104,10 +109,32 @@ export function ProjectsExplorer({ groups, details }: { groups: Group[]; details
         </div>
       </div>
 
-      <div className="space-y-20">
-        {sections.map((s, si) => (
-          <section key={s.id} aria-labelledby={`cat-${s.id}`}>
-            <header className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b pb-4">
+      <div className="space-y-24">
+        {sections.map((s, si) => {
+          const feature = FEATURE_SECTIONS.has(s.id) && s.projects.length > 2
+          // wide cards: the first, and the last too when it would otherwise sit alone on its row
+          const wide = (i: number) => feature && (i === 0 || (i === s.projects.length - 1 && (s.projects.length - 1) % 2 === 1))
+          const dense = !FEATURE_SECTIONS.has(s.id) && s.id !== "results"
+          const grid =
+            s.projects.length === 0 ? (
+              <p className="text-muted-foreground">Nothing matches “{query}”. Try a technology like “Next.js” or “Python”.</p>
+            ) : (
+              <ul className={`grid gap-x-8 gap-y-14 md:grid-cols-2 ${dense ? "lg:grid-cols-3" : ""}`}>
+                {s.projects.map((p, i) => (
+                  <li key={p.slug} className={wide(i) ? "md:col-span-2" : ""}>
+                    <ProjectCard
+                      p={p}
+                      index={i}
+                      size={wide(i) ? "lead" : dense ? "sm" : "md"}
+                      eager={si === 0 && i < 3}
+                      onOpen={() => open(p.slug)}
+                    />
+                  </li>
+                ))}
+              </ul>
+            )
+          const header = (
+            <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
               <div>
                 <h2 id={`cat-${s.id}`} className="font-display text-4xl leading-none sm:text-5xl">
                   {s.label}
@@ -117,21 +144,33 @@ export function ProjectsExplorer({ groups, details }: { groups: Group[]; details
               <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
                 {String(s.projects.length).padStart(2, "0")} {s.projects.length === 1 ? "project" : "projects"}
               </span>
-            </header>
+            </div>
+          )
 
-            {s.projects.length === 0 ? (
-              <p className="text-muted-foreground">Nothing matches “{query}”. Try a technology like “Next.js” or “Python”.</p>
-            ) : (
-              <ul className="grid gap-6 md:grid-cols-2">
-                {s.projects.map((p, i) => (
-                  <li key={p.slug}>
-                    <ProjectCard p={p} eager={si === 0 && i < 2} onOpen={() => open(p.slug)} />
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        ))}
+          if (active === "all" && !q && FOLDED_SECTIONS.has(s.id))
+            return (
+              <section key={s.id} aria-labelledby={`cat-${s.id}`}>
+                <details className="group/fold rounded-2xl border">
+                  <summary className="flex cursor-pointer list-none items-center gap-6 p-6 sm:p-8 [&::-webkit-details-marker]:hidden">
+                    <div className="flex-1">{header}</div>
+                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs text-muted-foreground transition-colors group-hover/fold:text-foreground">
+                      <span className="group-open/fold:hidden">Show</span>
+                      <span className="hidden group-open/fold:inline">Hide</span>
+                      <ChevronDown className="size-3.5 transition-transform group-open/fold:rotate-180" />
+                    </span>
+                  </summary>
+                  <div className="border-t p-6 sm:p-8">{grid}</div>
+                </details>
+              </section>
+            )
+
+          return (
+            <section key={s.id} aria-labelledby={`cat-${s.id}`}>
+              <header className="mb-10 border-b pb-5">{header}</header>
+              {grid}
+            </section>
+          )
+        })}
       </div>
       <ProjectModal
         p={current}

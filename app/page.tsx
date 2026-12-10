@@ -13,8 +13,8 @@ import { allBlogs } from "@/content/blogs"
 import { allArticles } from "@/content/articles"
 import { allRecipes } from "@/content/recipes"
 import { personSchema, yearsExperience } from "@/lib/person"
-import { featuredProjects } from "@/content/projects"
-import { ProjectMetaLine, TechList, accentStyle } from "@/components/project/project-ui"
+import { allProjects, featuredProjects } from "@/content/projects"
+import { ProjectShowcase } from "@/components/project/showcase"
 
 export const metadata = {
   alternates: { canonical: "/" },
@@ -148,40 +148,11 @@ export default function Page() {
         <TrailGallery />
 
         {/* ───────────── Camp III · Projects ───────────── */}
-        <Section id="projects" camp="Camp III" label="Projects" title="A few things I've built." italicLast>
-          <ol className="grid gap-5">
-            {featuredProjects.map((p, i) => (
-              <li key={p.slug} style={accentStyle(p)}>
-                <Rise delay={i * 0.06}>
-                  <Link
-                    href={`/projects?p=${p.slug}`}
-                    className="group grid gap-4 overflow-hidden rounded-3xl border bg-card p-6 transition-all duration-500 hover:-translate-y-1 hover:border-[var(--accent-project)]/40 hover:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.35)] sm:grid-cols-[5rem_1fr_auto] sm:items-start sm:p-8"
-                  >
-                    <span className="font-display text-5xl leading-none text-[var(--accent-project)] opacity-80">{String(i + 1).padStart(2, "0")}</span>
-                    <div>
-                      <h3 className="flex items-center gap-2 font-display text-3xl leading-tight transition-colors group-hover:text-[var(--accent-project)]">
-                        {p.title}
-                        <ArrowUpRight className="size-5 opacity-0 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
-                      </h3>
-                      <p className="mt-2 max-w-2xl text-muted-foreground">{p.description}</p>
-                      <div className="mt-4">
-                        <TechList items={p.technologies} />
-                      </div>
-                    </div>
-                    <div className="flex flex-col items-start gap-4 sm:items-end">
-                      <ProjectMetaLine p={p} />
-                      {p.coverImage && (
-                        <img src={p.coverImage} alt="" loading="lazy" className="aspect-[16/10] w-full rounded-xl border object-cover sm:w-44" />
-                      )}
-                    </div>
-                  </Link>
-                </Rise>
-              </li>
-            ))}
-          </ol>
+        <Section id="projects" camp="Camp III" label="Projects" title="Things I've built lately." italicLast>
+          <ProjectShowcase projects={featuredProjects} />
           <Rise delay={0.2} className="mt-8">
             <Link href="/projects" className="group inline-flex items-center gap-1.5 text-sm font-medium text-primary">
-              All projects <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              All {allProjects.length} projects, with their READMEs <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </Rise>
         </Section>

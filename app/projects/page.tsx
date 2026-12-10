@@ -1,6 +1,7 @@
 import { allProjects, projectGroups } from "@/content/projects"
 import { ProjectsExplorer } from "@/components/project/projects-explorer"
-import { Markdown } from "@/components/writing/markdown"
+import { ProjectReadme } from "@/components/project/project-readme"
+import { projectReadme } from "@/lib/readme"
 
 export const metadata = {
   title: "Projects — Products, Simulations, Tools & Open Source",
@@ -26,7 +27,7 @@ export default function ProjectsPage() {
         </h1>
         <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
           Products I run, science and creative experiments, tools and open-source work: what each one does, what it&apos;s
-          built with, and where to try it. Tap any card for the full overview. Private repos are marked with a lock; ask me if you&apos;d like a look.
+          built with, and where to try it. Tap any card to read its full README. Private repos are marked with a lock; ask me if you&apos;d like a look.
         </p>
 
         <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border bg-border sm:grid-cols-4">
@@ -42,16 +43,7 @@ export default function ProjectsPage() {
       <ProjectsExplorer
         groups={projectGroups.map((g) => ({ id: g.id, label: g.label, blurb: g.blurb, projects: g.projects }))}
         details={Object.fromEntries(
-          allProjects
-            .filter((p) => p.details)
-            .map((p) => [
-              p.slug,
-              <Markdown
-                key={p.slug}
-                source={p.details!}
-                className="prose max-w-none text-foreground dark:prose-invert prose-p:text-foreground/85 prose-li:text-foreground/85 prose-headings:font-display prose-headings:font-normal prose-a:text-[var(--accent-project)]"
-              />,
-            ])
+          allProjects.filter((p) => p.details || projectReadme(p.slug)).map((p) => [p.slug, <ProjectReadme key={p.slug} p={p} />])
         )}
       />
     </div>

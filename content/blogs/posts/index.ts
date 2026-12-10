@@ -14,8 +14,16 @@ import pacmanAurCheatSheet from "./pacman-aur-cheat-sheet"
 import sshTipsConfigKeysTunnels from "./ssh-tips-config-keys-tunnels"
 import systemdServicesTimersJournalctl from "./systemd-services-timers-journalctl"
 import tilingWindowManagersHyprlandSwayI3 from "./tiling-window-managers-hyprland-sway-i3"
+import buildingTalos from "./building-talos-self-driving-from-phone-cameras"
+import kairosTerminal from "./kairos-hft-order-book-terminal-zero-backend"
+import flybrainSim from "./simulating-fruit-fly-brain-in-browser"
+import sonolithVisualizer from "./sonolith-audio-visualizer-webgl"
 
 export const posts = [
+  sonolithVisualizer,
+  flybrainSim,
+  kairosTerminal,
+  buildingTalos,
   dotfilesGnuStowGit,
   firstOpenSourceContribution,
   fixHyprlandScreenSharing,
