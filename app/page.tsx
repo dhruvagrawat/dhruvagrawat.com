@@ -4,9 +4,10 @@ import { DATA } from "@/data/resume"
 import TimeTravelButton from "@/components/time-travel-button"
 import HackathonsSection from "@/components/section/hackathons-section"
 import { SummitHero } from "@/components/summit/hero"
-import { Kicker, Rise, SmoothScroll, WordsReveal, CurtainImage } from "@/components/summit/motion"
+import { Kicker, Rise, SmoothScroll, WordsReveal } from "@/components/summit/motion"
 import { TrailNav } from "@/components/summit/trail-nav"
-import { SummitContact, ToolsShelf, TrailGallery, WorkTrail } from "@/components/summit/sections"
+import { SummitContact, ToolsShelf, TrailGallery } from "@/components/summit/sections"
+import { WorkTrail } from "@/components/summit/work"
 import { TOOL_COUNT_ROUND } from "@/lib/toolcount"
 import Link from "next/link"
 import { allBlogs } from "@/content/blogs"
@@ -15,6 +16,7 @@ import { allRecipes } from "@/content/recipes"
 import { personSchema, yearsExperience } from "@/lib/person"
 import { allProjects, featuredProjects } from "@/content/projects"
 import { ProjectShowcase } from "@/components/project/showcase"
+import { StackMarquee, StackSection } from "@/components/summit/stack"
 
 export const metadata = {
   alternates: { canonical: "/" },
@@ -201,39 +203,43 @@ export default function Page() {
             <WordsReveal id="skills-title" text="The kit I carry." italicLast className="mb-12 text-4xl leading-[1.02] sm:text-6xl" />
           </div>
 
-          {/* two rows of skills gliding in opposite directions */}
-          <div className="pause-on-hover space-y-3 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]" aria-label="Skills">
-            {[0, 1].map((row) => (
-              <div key={row} className={`flex w-max gap-3 ${row ? "animate-marquee-reverse" : "animate-marquee"}`} aria-hidden={row === 1}>
-                {[...DATA.skills, ...DATA.skills, ...DATA.skills, ...DATA.skills].map((s, i) => (
-                  <span key={i} className="flex items-center gap-2.5 rounded-full border bg-card px-5 py-2.5 text-sm font-medium">
-                    <s.icon className="size-5" />
-                    {s.name}
-                  </span>
-                ))}
-              </div>
-            ))}
+          <StackMarquee />
+          <div className="mt-12">
+            <StackSection />
           </div>
-          <ul className="sr-only">
-            {DATA.skills.map((s) => (
-              <li key={s.name}>{s.name}</li>
-            ))}
-          </ul>
 
-          <div className="mx-auto mt-20 max-w-5xl px-6">
+          <div className="mx-auto mt-20 max-w-6xl px-6">
             <h3 className="mb-6 font-mono text-[11px] uppercase tracking-[0.28em] text-muted-foreground">Education</h3>
-            <ul className="grid gap-8 sm:grid-cols-2">
-              {DATA.education.map((e, i) => (
-                <li key={e.school}>
-                  <Rise delay={i * 0.06}>
-                    <p className="font-display text-2xl leading-tight">{e.school}</p>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      {e.degree} · <time>{e.start}</time>–<time>{e.end}</time>
-                    </p>
-                  </Rise>
-                </li>
-              ))}
-            </ul>
+            <ol className="grid gap-4 sm:grid-cols-2">
+              {DATA.education.map((e, i) => {
+                const from = +e.start
+                const to = +e.end
+                const now = new Date().getFullYear()
+                const done = Math.min(1, Math.max(0, (now - from) / (to - from)))
+                return (
+                  <li key={e.school}>
+                    <Rise delay={i * 0.06} className="h-full">
+                      <article className="relative flex h-full flex-col overflow-hidden rounded-3xl border bg-card p-6 sm:p-7">
+                        <span aria-hidden className="pointer-events-none absolute -bottom-5 right-4 select-none font-display text-[6rem] leading-none text-foreground/[0.05]">
+                          {i === 0 ? "B.Tech" : "XII"}
+                        </span>
+                        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+                          <time>{e.start}</time> – <time>{e.end}</time>
+                        </p>
+                        <h4 className="mt-3 font-display text-2xl leading-tight sm:text-3xl">{e.school}</h4>
+                        <p className="mt-2 flex-1 text-sm text-muted-foreground">{e.degree}</p>
+                        <div className="mt-6 flex items-center gap-3">
+                          <span className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
+                            <span className="absolute inset-y-0 left-0 rounded-full bg-primary" style={{ width: `${done * 100}%` }} />
+                          </span>
+                          <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{done >= 1 ? "Completed" : "In progress"}</span>
+                        </div>
+                      </article>
+                    </Rise>
+                  </li>
+                )
+              })}
+            </ol>
           </div>
 
           {DATA.hackathons.length > 0 && (
@@ -242,15 +248,6 @@ export default function Page() {
             </div>
           )}
 
-          {/* one more photo before the summit */}
-          <div className="mx-auto mt-24 max-w-5xl px-6">
-            <CurtainImage
-              src="/summit/g5-1600.webp"
-              srcSmall="/summit/g5-800.webp"
-              alt="Cloud pouring over dark forested ridges"
-              className="aspect-[21/9] rounded-3xl"
-            />
-          </div>
         </section>
 
         {/* ───────────── Summit · Contact ───────────── */}

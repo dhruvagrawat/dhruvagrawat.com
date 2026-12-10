@@ -1,58 +1,13 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion"
+import { useRef } from "react"
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion"
 import { ArrowUpRight } from "lucide-react"
 import { DATA } from "@/data/resume"
 import { TOOLS } from "@/lib/tools"
 import { KIT, KIT_CATS } from "@/lib/kit/catalog"
 import { TOOL_COUNT_ROUND } from "@/lib/toolcount"
 import { Rise } from "./motion"
-
-/* ============ Work: a trail that draws itself as you scroll ============ */
-export function WorkTrail() {
-  const ref = useRef<HTMLOListElement>(null)
-  const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 60%"] })
-  const draw = useSpring(scrollYProgress, { stiffness: 90, damping: 25, mass: 0.4 })
-
-  return (
-    <ol ref={ref} className="relative ml-2 sm:ml-0">
-      {/* the trail */}
-      <div className="absolute left-[7px] top-2 bottom-2 w-px bg-border sm:left-[calc(9rem+7px)]" aria-hidden />
-      <motion.div
-        aria-hidden
-        className="absolute left-[7px] top-2 bottom-2 w-px origin-top bg-primary sm:left-[calc(9rem+7px)]"
-        style={{ scaleY: reduce ? 1 : draw }}
-      />
-      {DATA.work.map((w, i) => (
-        <li key={w.company + w.start} className="relative grid gap-1 pb-12 pl-9 last:pb-0 sm:grid-cols-[9rem_1fr] sm:gap-10 sm:pl-0">
-          <Rise delay={0.05} y={20} className="font-mono text-xs uppercase tracking-wider text-muted-foreground sm:pt-1.5 sm:text-right sm:pr-4">
-            <time>{w.start}</time> — <time>{w.end}</time>
-          </Rise>
-          <span
-            aria-hidden
-            className="absolute left-0 top-1.5 size-[15px] rotate-45 border-2 border-primary bg-background sm:left-[9rem]"
-          />
-          <Rise delay={0.1 + i * 0.02} className="sm:pl-8">
-            <h3 className="font-display text-2xl leading-tight sm:text-3xl">
-              {w.company}
-              {w.end === "Present" && (
-                <span className="ml-3 inline-flex translate-y-[-4px] items-center gap-1.5 rounded-full border border-emerald-600/25 bg-emerald-500/10 px-2 py-0.5 align-middle font-sans text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
-                  <span className="size-1.5 rounded-full bg-emerald-500" /> Now
-                </span>
-              )}
-            </h3>
-            <p className="mt-1 text-sm font-medium">
-              {w.title} <span className="font-normal text-muted-foreground">· {w.location}</span>
-            </p>
-            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted-foreground">{w.description}</p>
-          </Rise>
-        </li>
-      ))}
-    </ol>
-  )
-}
 
 /* ============ The trail: pinned section that glides sideways ============ */
 const SHOTS = [
@@ -66,89 +21,53 @@ const SHOTS = [
 ]
 
 export function TrailGallery() {
-  const ref = useRef<HTMLElement>(null)
-  const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] })
-  // Only desktop gets the pinned sideways glide; phones swipe natively.
-  const [desktop, setDesktop] = useState(false)
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)")
-    const update = () => setDesktop(mq.matches)
-    update()
-    mq.addEventListener("change", update)
-    return () => mq.removeEventListener("change", update)
-  }, [])
-  // how far the strip must travel so the last photo ends up in view
-  const trackRef = useRef<HTMLUListElement>(null)
-  const [travel, setTravel] = useState(0)
-  useEffect(() => {
-    const measure = () => {
-      const el = trackRef.current
-      if (el) setTravel(Math.max(0, el.scrollWidth - window.innerWidth + 48))
-    }
-    measure()
-    window.addEventListener("resize", measure)
-    return () => window.removeEventListener("resize", measure)
-  }, [desktop])
-  const x = useTransform(scrollYProgress, [0.05, 0.95], reduce || !desktop ? [0, 0] : [0, -travel])
-  const xs = useSpring(x, { stiffness: 140, damping: 30, mass: 0.35 })
-
   return (
-    <section ref={ref} id="trail" aria-labelledby="trail-title" className="relative md:h-[320vh]">
-      <div className="md:sticky md:top-0 md:flex md:h-svh md:flex-col md:justify-center md:overflow-hidden">
-        <div className="mx-auto mb-8 w-full max-w-5xl px-6">
-          <p className="mb-4 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
-            <svg viewBox="0 0 12 10" className="size-3 text-primary" aria-hidden><path d="M6 0 12 10H0z" fill="currentColor" /></svg>
-            Camp II <span className="h-px w-8 bg-border" /> The trail
-          </p>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 id="trail-title" className="font-display text-4xl leading-none sm:text-6xl">
-              When I&apos;m not <span className="italic">shipping</span>, I&apos;m walking uphill.
-            </h2>
-            <div className="flex flex-wrap gap-5">
-              <a href="/travel" className="group inline-flex items-center gap-1.5 text-sm font-medium text-primary">
-                Travel journal &amp; globe <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
-              <a href="/photography" className="group inline-flex items-center gap-1.5 text-sm font-medium text-primary">
-                All photographs <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
-            </div>
-          </div>
+    <section id="trail" aria-labelledby="trail-title" className="mx-auto w-full max-w-5xl scroll-mt-8 px-6 py-24 sm:py-32">
+      <p className="mb-4 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
+        <svg viewBox="0 0 12 10" className="size-3 text-primary" aria-hidden><path d="M6 0 12 10H0z" fill="currentColor" /></svg>
+        Camp II <span className="h-px w-8 bg-border" /> The trail
+      </p>
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <h2 id="trail-title" className="font-display text-4xl leading-none sm:text-6xl">
+          When I&apos;m not <span className="italic">shipping</span>, I&apos;m walking uphill.
+        </h2>
+        <div className="flex flex-wrap gap-5">
+          <a href="/travel" className="group inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+            Travel journal &amp; globe <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+          <a href="/photography" className="group inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+            All photographs <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
         </div>
+      </div>
 
-        {/* mobile: native swipe; desktop: glides with scroll */}
-        <motion.ul
-          ref={trackRef}
-          className="flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 md:snap-none md:overflow-visible md:pl-[max(1.5rem,calc((100vw-64rem)/2))] md:pb-0"
-          style={{ x: xs }}
-        >
-          {SHOTS.map((s, i) => (
-            <li
-              key={s.k}
-              className={`w-[78vw] shrink-0 snap-center sm:w-[46vw] md:w-[34vw] ${i % 2 ? "md:translate-y-10" : "md:-translate-y-4"}`}
-            >
-              <figure>
-                <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-muted">
-                  <img
-                    src={`/summit/${s.k}-800.webp`}
-                    srcSet={`/summit/${s.k}-800.webp 800w, /summit/${s.k}-1600.webp 1600w`}
-                    sizes="(max-width: 768px) 78vw, 34vw"
-                    alt={s.alt}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out hover:scale-[1.04]"
-                    style={{ filter: "var(--photo-filter)" }}
-                  />
-                </div>
-                <figcaption className="mt-3 flex items-baseline justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+      {/* one big frame, four small, two wide: a simple photo wall */}
+      <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+        {SHOTS.map((s, i) => (
+          <li key={s.k} className={i === 0 ? "col-span-2 row-span-2" : i >= 5 ? "col-span-2" : ""}>
+            <Rise delay={(i % 4) * 0.04} y={20} className="h-full">
+              <figure className="group relative h-full overflow-hidden rounded-2xl bg-muted">
+                <img
+                  src={`/summit/${s.k}-800.webp`}
+                  srcSet={`/summit/${s.k}-800.webp 800w, /summit/${s.k}-1600.webp 1600w`}
+                  sizes={i === 0 || i >= 5 ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 50vw, 25vw"}
+                  alt={s.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${
+                    i === 0 ? "aspect-square" : i >= 5 ? "aspect-[2/1]" : "aspect-square"
+                  }`}
+                  style={{ filter: "var(--photo-filter)" }}
+                />
+                <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/60 to-transparent p-3 pt-10 font-mono text-[10px] uppercase tracking-[0.2em] text-white/90 opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:text-[11px]">
                   <span>{s.cap}</span>
                   <span>{String(i + 1).padStart(2, "0")}</span>
                 </figcaption>
               </figure>
-            </li>
-          ))}
-        </motion.ul>
-      </div>
+            </Rise>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
@@ -168,10 +87,10 @@ export function SummitContact() {
       <motion.div className="relative min-h-svh overflow-hidden" style={{ borderTopLeftRadius: radius, borderTopRightRadius: radius }}>
         <motion.div className="absolute inset-0 will-change-transform" style={{ scale, y }}>
           <picture>
-            <source media="(max-width: 900px)" srcSet="/summit/summit-1280.webp" />
+            <source media="(max-width: 900px)" srcSet="/summit/peak-1280.webp" />
             <img
-              src="/summit/summit-2400.webp"
-              alt="Sunrise over a hill town and forested mountains, seen from above"
+              src="/summit/peak-2400.webp"
+              alt="Snow summit under a deep blue sky, with ranges and clouds stretching to the horizon"
               loading="lazy"
               className="h-full w-full object-cover"
             />
@@ -228,96 +147,121 @@ export function SummitContact() {
 }
 
 /* ============ Tools teaser (also great internal linking for SEO) ============ */
+const CAT_LOOK: Record<string, { icon: string; tint: string }> = {
+  Calculators: { icon: "＋", tint: "from-sky-500/15" },
+  Developer: { icon: "{ }", tint: "from-violet-500/15" },
+  Utilities: { icon: "✦", tint: "from-amber-500/15" },
+  "Live Data": { icon: "◉", tint: "from-emerald-500/15" },
+}
+
 /**
- * Home-page tool shelf: every category in its own short column, plain links,
- * so visitors can find a tool in one glance. The full list lives on /tools.
+ * Home-page tool shelf: a search-style entry, the seasonal pick, one card per
+ * category and the browser toolkit, all plain links. The full list lives on /tools.
  */
 export function ToolsShelf() {
   const order = ["Calculators", "Developer", "Utilities", "Live Data"] as const
   const PER_CATEGORY = 5
+  const kitCount = KIT.filter((t) => !t.href).length
   return (
-    <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-      <Rise className="sm:col-span-2 lg:col-span-4">
+    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {/* looks like search, goes to the hub */}
+      <Rise className="md:col-span-2 lg:col-span-3">
         <a
-          href="/secret-santa"
-          className="group relative flex flex-col gap-4 overflow-hidden rounded-3xl bg-gradient-to-br from-red-600 via-red-700 to-emerald-800 p-6 text-white shadow-[0_24px_60px_-30px_rgba(185,28,28,0.7)] transition-transform hover:-translate-y-0.5 sm:flex-row sm:items-center sm:p-8"
+          href="/tools"
+          className="group flex items-center gap-4 rounded-2xl border bg-card px-5 py-4 shadow-[0_18px_40px_-32px_rgba(0,0,0,0.5)] transition-colors hover:border-primary/40"
         >
-          <span aria-hidden className="pointer-events-none absolute -right-6 -top-8 select-none text-[9rem] leading-none opacity-20 transition-transform duration-500 group-hover:rotate-12">
-            🎁
+          <svg viewBox="0 0 24 24" className="size-5 shrink-0 text-muted-foreground" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <span className="flex-1 truncate text-muted-foreground">
+            Search {TOOL_COUNT_ROUND} tools: compress a PDF, make an invoice, format JSON…
           </span>
-          <span aria-hidden className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-3xl ring-1 ring-white/25">
-            🎅
-          </span>
-          <span className="relative min-w-0 flex-1">
-            <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-red-100">New · Just in time for the holidays</span>
-            <span className="mt-1 block font-display text-3xl leading-tight sm:text-4xl">Secret Santa generator</span>
-            <span className="mt-1 block text-sm text-red-50/90 sm:text-base">
-              Add your group, hit draw, and everyone gets a private email saying who they&apos;re buying for.
-            </span>
-          </span>
-          <span className="relative inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-red-700">
-            Start a draw
-            <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          <span className="hidden items-center gap-1 rounded-full bg-foreground px-4 py-1.5 text-sm font-medium text-background sm:inline-flex">
+            Open tools <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </span>
         </a>
       </Rise>
+
+      {/* seasonal pick */}
+      <Rise>
+        <a
+          href="/secret-santa"
+          className="group relative flex h-full min-h-64 flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-red-600 via-red-700 to-emerald-800 p-6 text-white shadow-[0_24px_60px_-30px_rgba(185,28,28,0.7)] transition-transform hover:-translate-y-0.5"
+        >
+          <span aria-hidden className="pointer-events-none absolute -bottom-6 -right-4 select-none text-[8rem] leading-none opacity-25 transition-transform duration-500 group-hover:rotate-12">
+            🎁
+          </span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-red-100">New · for the holidays</span>
+          <span className="relative">
+            <span className="block font-display text-3xl leading-tight">Secret Santa generator</span>
+            <span className="mt-2 block text-sm text-red-50/90">Add your group, hit draw, and everyone gets a private email with their giftee.</span>
+            <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-red-700">
+              Start a draw <ArrowUpRight className="size-4" />
+            </span>
+          </span>
+        </a>
+      </Rise>
+
       {order.map((cat, ci) => {
         const tools = TOOLS.filter((t) => t.category === cat)
+        const look = CAT_LOOK[cat]
         return (
-          <Rise key={cat} delay={ci * 0.05}>
-            <h3 className="mb-3 flex items-baseline justify-between border-b pb-3 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-              {cat}
-              <span className="tracking-normal">{tools.length}</span>
-            </h3>
-            <ul>
-              {tools.slice(0, PER_CATEGORY).map((t) => {
-                const Icon = t.icon
-                return (
-                  <li key={t.slug}>
-                    <a href={`/${t.slug}`} className="group -mx-2 flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-card">
-                      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border bg-card text-muted-foreground transition-colors group-hover:border-primary/40 group-hover:text-primary">
-                        <Icon className="size-4" aria-hidden />
-                      </span>
-                      <span className="text-[15px] font-medium leading-tight">{t.label}</span>
-                    </a>
-                  </li>
-                )
-              })}
+          <Rise key={cat} delay={(ci + 1) * 0.05}>
+            <section className={`h-full rounded-3xl border bg-gradient-to-br ${look.tint} to-transparent to-60% bg-card p-5`}>
+              <h3 className="mb-3 flex items-center gap-3">
+                <span aria-hidden className="flex size-9 items-center justify-center rounded-xl border bg-background font-mono text-sm">
+                  {look.icon}
+                </span>
+                <span className="font-display text-2xl leading-none">{cat}</span>
+                <span className="ml-auto rounded-full border bg-background px-2 py-0.5 font-mono text-[11px] text-muted-foreground">{tools.length}</span>
+              </h3>
+              <ul className="-mx-1">
+                {tools.slice(0, PER_CATEGORY).map((t) => {
+                  const Icon = t.icon
+                  return (
+                    <li key={t.slug}>
+                      <a href={`/${t.slug}`} className="group flex items-center gap-3 rounded-xl px-1 py-1.5 transition-colors hover:bg-background/80">
+                        <Icon className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden />
+                        <span className="truncate text-[15px] leading-tight">{t.label}</span>
+                        <ArrowUpRight className="ml-auto size-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-60" aria-hidden />
+                      </a>
+                    </li>
+                  )
+                })}
+              </ul>
               {tools.length > PER_CATEGORY && (
-                <li>
-                  <a href="/tools" className="mt-1 inline-block px-0 py-1 text-sm text-muted-foreground hover:text-primary">
-                    +{tools.length - PER_CATEGORY} more
-                  </a>
-                </li>
+                <a href="/tools" className="mt-2 inline-block text-sm text-muted-foreground hover:text-primary">
+                  +{tools.length - PER_CATEGORY} more
+                </a>
               )}
-            </ul>
+            </section>
           </Rise>
         )
       })}
-      <Rise delay={0.2} className="sm:col-span-2 lg:col-span-4">
-        <h3 className="mb-4 flex items-baseline justify-between border-b pb-3 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-          The browser toolkit
-          <span className="tracking-normal">{KIT.filter((t) => !t.href).length}</span>
-        </h3>
-        <ul className="flex flex-wrap gap-2">
-          {KIT_CATS.map((c) => (
-            <li key={c}>
-              <a href={`/tools?c=${encodeURIComponent(c)}`} className="inline-flex items-center gap-2 rounded-full border bg-card px-4 py-2 text-sm transition hover:border-primary/40 hover:text-primary">
-                {c}
-                <span className="font-mono text-[11px] text-muted-foreground">{KIT.filter((t) => t.cat === c).length}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </Rise>
-      <Rise delay={0.25} className="sm:col-span-2 lg:col-span-4">
-        <a
-          href="/tools"
-          className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-transform hover:-translate-y-0.5"
-        >
-          Browse all {TOOL_COUNT_ROUND} tools
-          <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </a>
+
+      {/* the browser toolkit */}
+      <Rise delay={0.25} className="md:col-span-2 lg:col-span-1">
+        <section className="h-full rounded-3xl bg-foreground p-5 text-background">
+          <h3 className="flex items-baseline justify-between">
+            <span className="font-display text-2xl leading-none">The browser toolkit</span>
+            <span className="font-mono text-[11px] opacity-60">{kitCount}</span>
+          </h3>
+          <p className="mt-2 text-sm opacity-70">Everything runs on your device. Pick a shelf:</p>
+          <ul className="mt-4 grid grid-cols-2 gap-1.5">
+            {KIT_CATS.map((c) => (
+              <li key={c}>
+                <a
+                  href={`/tools?c=${encodeURIComponent(c)}`}
+                  className="flex items-center justify-between rounded-lg bg-background/10 px-3 py-1.5 text-sm transition-colors hover:bg-background/20"
+                >
+                  {c}
+                  <span className="font-mono text-[10px] opacity-60">{KIT.filter((t) => t.cat === c).length}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       </Rise>
     </div>
   )

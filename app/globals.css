@@ -424,3 +424,14 @@ html.edm body { background: #07050d; color: #f5f3ff; }
 @media (prefers-reduced-motion: reduce) {
   .edm-power, .edm-shout { animation: none; }
 }
+
+/* ── home: the kit I carry ─────────────────────────────────────────────── */
+.stack-bar { transform-origin: left; animation: stack-grow 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes stack-grow { from { transform: scaleX(0); } }
+.stack-chip { transition: border-color 0.2s, background-color 0.2s, transform 0.2s; }
+.stack-chip:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in oklab, var(--brand) 55%, transparent);
+  background: color-mix(in oklab, var(--brand) 10%, var(--background));
+}
+@media (prefers-reduced-motion: reduce) { .stack-bar { animation: none; } }
