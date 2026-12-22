@@ -18,6 +18,7 @@ export const fallbackServices: FallbackService[] = [
   { name: "Argos", url: "https://argos.dhruvagrawat.com", group: "Products", description: "3D-printing store with instant quotes" },
   { name: "Cart Pool", url: "https://cartpool-one.vercel.app", group: "Products", description: "Group carts for Shopify" },
   { name: "Applyo", url: "https://applyo.dhruvagrawat.com", group: "Products", description: "AI job-application assistant" },
+  { name: "Ferry", url: "https://ferry.dhruvagrawat.com", group: "Products", description: "Offline encrypted mesh messenger" },
   { name: "Voltbot", url: "https://dino.dhruvagrawat.com", group: "Products", description: "Neon-arcade runner game site" },
 
   // Science & creative

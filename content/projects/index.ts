@@ -22,6 +22,29 @@ const GH = "https://github.com/dhruvagrawat"
 export const allProjects: ProjectMeta[] = [
   /* ───────────── Products ───────────── */
   {
+    slug: "ferry",
+    title: "Ferry",
+    category: "products",
+    featured: true,
+    year: "2026",
+    startDate: "2026-12-23",
+    status: "Development build",
+    accent: "#5cf2a8",
+    description:
+      "An offline, end-to-end encrypted messenger: nearby phones relay each other's messages over Bluetooth LE, hop by hop, and files move between devices as a stream of QR codes. No servers, no accounts, no signal.",
+    technologies: ["Expo", "React Native", "Kotlin", "Bluetooth LE", "TypeScript", "Next.js", "Ed25519", "XChaCha20-Poly1305"],
+    liveUrl: "https://ferry.dhruvagrawat.com",
+    githubUrl: `${GH}/ferry`,
+    links: [{ label: "Download for Android", href: "https://github.com/dhruvagrawat/ferry/releases/latest/download/ferry.apk" }],
+    coverImage: "/projects/ferry/cover.webp",
+    highlights: [
+      "Own mesh protocol: Ed25519-signed packets, X25519 + XChaCha20-Poly1305 private messages, 7-hop flood routing with dedupe, store-and-forward and signed delivery receipts",
+      "Native Android BLE transport written in Kotlin as an Expo module: every phone advertises and scans, one link per pair, MTU-sized framing",
+      "Air-gapped file transfer with an LT fountain code over animated QR codes: any frames the camera catches rebuild the file, checked by SHA-256",
+      "Landing site runs eight simulated phones on the real protocol in the browser, so you can watch a message route around a phone that walks away",
+    ],
+  },
+  {
     slug: "rolewire",
     title: "Rolewire",
     category: "products",
@@ -840,7 +863,7 @@ export const projectExtras: Record<string, () => Promise<{ default: ComponentTyp
 }
 
 /** The home-page showcase, most interesting first. */
-const SHOWCASE_ORDER = ["talos", "flybrain", "sonolith", "kairos", "rolewire", "argos", "voltbot", "cartpool", "nakime-volt"]
+const SHOWCASE_ORDER = ["talos", "ferry", "flybrain", "sonolith", "kairos", "rolewire", "argos", "voltbot", "cartpool", "nakime-volt"]
 export const featuredProjects = allProjects
   .filter((p) => p.featured)
   .sort((a, b) => (SHOWCASE_ORDER.indexOf(a.slug) + 1 || 99) - (SHOWCASE_ORDER.indexOf(b.slug) + 1 || 99))
