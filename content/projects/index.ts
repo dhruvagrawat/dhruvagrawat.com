@@ -170,7 +170,7 @@ It's at v0.1: a first draft ready for dev-store testing.`,
     description:
       "An AI job-application assistant: tailored resumes and cover letters, ATS checks and interview prep, with a tracker for every application. Powered by Gemini.",
     technologies: ["Next.js 16", "React 19", "Supabase", "Gemini 2.0 Flash", "Tailwind CSS", "Expo"],
-    liveUrl: "https://v0-applyo-app-dashboard.vercel.app",
+    liveUrl: "https://applyo.dhruvagrawat.com",
     githubUrl: `${GH}/app-applyo`,
     links: [{ label: "Mobile app (private)", href: `${GH}/app-applyo-mobile` }],
     coverImage: "/projects/applyo/cover.webp",
