@@ -558,6 +558,7 @@ Graph Lab and Formula Lab take formulas you type, from polar butterflies to a Ma
     technologies: ["Next.js 16", "TypeScript", "MapLibre GL", "Docker", "Wazuh", "Suricata"],
     coverImage: "/projects/nakime-volt/cover.webp",
     video: "/projects/nakime-volt/demo.mp4",
+    liveUrl: "https://nakime.dhruvagrawat.com",
     githubUrl: `${GH}/nakime/tree/volt`,
     forkOf: { name: "OSIRIS", href: "https://github.com/simplifaisoul/osiris" },
     highlights: [
@@ -572,7 +573,8 @@ Graph Lab and Formula Lab take formulas you type, from polar butterflies to a Ma
 
 - A new enterprise UI: collapsible panels, alert and office detail modals, an asset browser with type filters and country grouping
 - Office maps with SVG floor plans, staff presence and camera lists
-- Sample data and Docker fixes so it runs in minutes, plus full documentation for an open-source release`,
+- Sample data and Docker fixes so it runs in minutes, plus full documentation for an open-source release
+- A hosted demo (frontend only) that runs on the backend's sample data for a fictional company`,
   },
   {
     slug: "caelestia-fork",

@@ -17,11 +17,12 @@ export const fallbackServices: FallbackService[] = [
   { name: "Rolewire", url: "https://jobsearch.dhruvagrawat.com", group: "Products", description: "Job search from company career pages" },
   { name: "Argos", url: "https://argos.dhruvagrawat.com", group: "Products", description: "3D-printing store with instant quotes" },
   { name: "Cart Pool", url: "https://cartpool-one.vercel.app", group: "Products", description: "Group carts for Shopify" },
-  { name: "Applyo", url: "https://v0-applyo-app-dashboard.vercel.app", group: "Products", description: "AI job-application assistant" },
+  { name: "Applyo", url: "https://applyo.dhruvagrawat.com", group: "Products", description: "AI job-application assistant" },
   { name: "Voltbot", url: "https://dino.dhruvagrawat.com", group: "Products", description: "Neon-arcade runner game site" },
 
   // Science & creative
   { name: "TALOS", url: "https://talos.dhruvagrawat.com", group: "Science & creative", description: "Self-driving simulator" },
+  { name: "Nakime Volt", url: "https://nakime.dhruvagrawat.com", group: "Science & creative", description: "Security operations dashboard demo" },
   { name: "Kairos", url: "https://kairos.dhruvagrawat.com", group: "Science & creative", description: "Order-book terminal" },
   { name: "Flybrain", url: "https://fly-brain-sim.vercel.app", group: "Science & creative", description: "Fruit-fly brain simulation" },
   { name: "Sonolith", url: "https://sonos.dhruvagrawat.com", group: "Science & creative", description: "Audio visualizer" },
