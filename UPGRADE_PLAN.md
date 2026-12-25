@@ -163,7 +163,7 @@ Impact / effort / risk: H = high, M = medium, L = low.
 - [x] Remove the `NEXT_PUBLIC_ADMIN_PASSWORD` fallback; expiring signed admin session; login attempt limit (M / L / L)
 - [x] **Approved 24 Dec:** remove broken admin tabs and orphan `/api/projects`, `/api/photography` (or rebuild them) (M / L / M)
 - [ ] **Needs approval:** RLS SQL for content tables (only after you confirm the live state) (H / L / M)
-- [ ] Validate write-API bodies with zod (M / L / L)
+- [x] Validate write-API bodies with zod (M / L / L)
 - [x] Fix the reduced-motion hydration error on `/secret-santa` (M / L / L)
 
 ### 2. Tests

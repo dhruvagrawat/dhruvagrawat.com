@@ -1,4 +1,5 @@
 import { requireAdmin } from "@/lib/admin-auth"
+import { issues, trackUpdateSchema } from "@/lib/music/schema"
 import { createClient } from "@supabase/supabase-js"
 import { NextRequest, NextResponse } from "next/server"
 
@@ -16,7 +17,9 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
   if (denied) return denied
 
   try {
-    const body = await req.json()
+    const parsed = trackUpdateSchema.safeParse(await req.json().catch(() => null))
+    if (!parsed.success) return NextResponse.json({ error: issues(parsed.error) }, { status: 400 })
+    const body = parsed.data
     const { data, error } = await getSupabase()
       .from("music")
       .update(body)
