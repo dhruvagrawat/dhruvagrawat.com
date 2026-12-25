@@ -161,7 +161,7 @@ Impact / effort / risk: H = high, M = medium, L = low.
 - [x] Add security headers in `next.config.mjs`: nosniff, referrer, frame-ancestors, Permissions-Policy, CSP report-only (H / L / M)
 - [x] Secret Santa: require same-site Origin, global daily cap, smaller per-request cap (H / L / L)
 - [x] Remove the `NEXT_PUBLIC_ADMIN_PASSWORD` fallback; expiring signed admin session; login attempt limit (M / L / L)
-- [ ] **Needs approval:** remove broken admin tabs and orphan `/api/projects`, `/api/photography` (or rebuild them) (M / L / M)
+- [x] **Approved 24 Dec:** remove broken admin tabs and orphan `/api/projects`, `/api/photography` (or rebuild them) (M / L / M)
 - [ ] **Needs approval:** RLS SQL for content tables (only after you confirm the live state) (H / L / M)
 - [ ] Validate write-API bodies with zod (M / L / L)
 - [x] Fix the reduced-motion hydration error on `/secret-santa` (M / L / L)

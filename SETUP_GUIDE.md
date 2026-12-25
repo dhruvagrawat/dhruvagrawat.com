@@ -201,14 +201,10 @@ All endpoints are protected and use Supabase authentication:
   /blogs/page.tsx (Blogs)
   /articles/page.tsx (Articles)
   /music/page.tsx (Music)
-  /seed/page.tsx (Database Seeding)
 
 /components/admin
   /enhanced-admin-dashboard.tsx
   /password-gate.tsx
-  /recipe-admin.tsx
-  /blog-admin.tsx
-  /article-admin.tsx
   /music-admin.tsx
 
 /public/images

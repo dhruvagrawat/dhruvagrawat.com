@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
 import { DATA } from "@/data/resume"
 
-const PRIVATE = ["/godmod", "/seed", "/api/", "/payments"]
+const PRIVATE = ["/godmod", "/api/", "/payments"]
 // search-result URLs on /tools are endless variations of one page; the tool pages themselves are all crawlable
 const NOISE = ["/tools?q=", "/tools?*&q="]
 
