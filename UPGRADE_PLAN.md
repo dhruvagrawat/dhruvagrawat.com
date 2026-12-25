@@ -158,7 +158,7 @@ Impact / effort / risk: H = high, M = medium, L = low.
 
 ### 1. Critical bugs and security
 - [x] Bump `next` and `eslint-config-next` to 15.5.31; refresh lockfile; fix transitive highs via pnpm overrides (H / L / L)
-- [ ] Add security headers in `next.config.mjs`: nosniff, referrer, frame-ancestors, Permissions-Policy, CSP report-only (H / L / M)
+- [x] Add security headers in `next.config.mjs`: nosniff, referrer, frame-ancestors, Permissions-Policy, CSP report-only (H / L / M)
 - [ ] Secret Santa: require same-site Origin, global daily cap, smaller per-request cap (H / L / L)
 - [ ] Remove the `NEXT_PUBLIC_ADMIN_PASSWORD` fallback; expiring signed admin session; login attempt limit (M / L / L)
 - [ ] **Needs approval:** remove broken admin tabs and orphan `/api/projects`, `/api/photography` (or rebuild them) (M / L / M)
