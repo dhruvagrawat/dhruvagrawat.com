@@ -26,7 +26,7 @@ type Row = { id: number; name: string; email: string; wishlist: string }
 
 const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/
 const MIN = 3
-const MAX = 250
+const MAX = 100
 
 const GROUP_IDEAS = ["Family Christmas", "Office Party", "Flatmates", "Best Friends", "Cousins Gang"]
 const BUDGET_IDEAS = ["₹500", "₹1,000", "₹2,000", "$20", "$50"]
@@ -67,7 +67,6 @@ function parsePasted(text: string): Row[] {
 
 /* ── Falling snow, drawn in CSS so it costs nothing ───────────────────────── */
 function Snow({ count = 36 }: { count?: number }) {
-  const reduce = useReducedMotion()
   const flakes = useMemo(
     () =>
       Array.from({ length: count }, (_, i) => ({
@@ -80,7 +79,7 @@ function Snow({ count = 36 }: { count?: number }) {
       })),
     [count]
   )
-  if (reduce) return null
+  // reduced motion hides the flakes in CSS: returning null here would differ from the server HTML
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
       {flakes.map((f, i) => (
@@ -250,7 +249,7 @@ export default function SecretSantaPage() {
         .santa-bulb { animation: santa-twinkle 2s ease-in-out infinite; }
         @keyframes santa-wiggle { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-8deg) } 75% { transform: rotate(8deg) } }
         .santa-wiggle:hover { animation: santa-wiggle .5s ease-in-out; }
-        @media (prefers-reduced-motion: reduce) { .santa-bulb, .santa-flake { animation: none } }
+        @media (prefers-reduced-motion: reduce) { .santa-bulb { animation: none } .santa-flake { display: none } }
       `}</style>
 
       <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1 text-xs text-muted-foreground">

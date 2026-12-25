@@ -164,7 +164,7 @@ Impact / effort / risk: H = high, M = medium, L = low.
 - [ ] **Needs approval:** remove broken admin tabs and orphan `/api/projects`, `/api/photography` (or rebuild them) (M / L / M)
 - [ ] **Needs approval:** RLS SQL for content tables (only after you confirm the live state) (H / L / M)
 - [ ] Validate write-API bodies with zod (M / L / L)
-- [ ] Fix the reduced-motion hydration error on `/secret-santa` (M / L / L)
+- [x] Fix the reduced-motion hydration error on `/secret-santa` (M / L / L)
 
 ### 2. Tests
 - [ ] Add Vitest with unit tests: Secret Santa parse and derangement, admin auth, tool catalog coverage (every slug has a spec or a link, no duplicates) (H / M / L)
