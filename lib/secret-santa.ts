@@ -18,7 +18,7 @@ export type DrawInput = {
 
 export const LIMITS = {
   minPeople: 3,
-  maxPeople: 250,
+  maxPeople: 100,
   group: 60,
   name: 50,
   email: 254,

@@ -7,3 +7,4 @@ All notable changes to dhruvagrawat.com. Newest first.
 ### Security
 - Next.js 15.5.9 → 15.5.31 and eslint-config-next to match. Fixes 3 critical (unauthenticated remote code execution) and 13 high advisories. pnpm overrides pin patched postcss, nanoid, source-map-js, ws, lodash, semver and sharp; zod moves to v4. `pnpm audit --prod` goes from 53 findings to 0.
 - Security headers on every response: nosniff, SAMEORIGIN framing, strict-origin referrer, HSTS, and a Permissions-Policy that keeps camera, mic and screen capture for the recorder tools. A minimal CSP (frame-ancestors, base-uri, object-src, form-action) is enforced; the full CSP ships report-only and produced no violations across 23 pages.
+- Secret Santa: requests without a same-site Origin are refused, a group is capped at 100 people (was 250), and the draw API now limits emails per IP per day and per instance per day, on top of 6 draws per IP per hour. The limiter moved to `lib/rate-limit.ts`.
