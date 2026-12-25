@@ -1,22 +1,19 @@
-import { createHash, timingSafeEqual } from "node:crypto"
+import { createHmac, timingSafeEqual } from "node:crypto"
 import { NextResponse, type NextRequest } from "next/server"
 
 /*
  * Server-side admin check for the write APIs.
- * The password is compared on the server; the browser only ever holds an httpOnly
- * session cookie derived from it. Set ADMIN_PASSWORD in Vercel (server-only).
- * NEXT_PUBLIC_ADMIN_PASSWORD is still read as a fallback so nothing breaks today,
- * but it is visible in the site's JavaScript — move to ADMIN_PASSWORD and delete it.
+ * The password (ADMIN_PASSWORD, server-only) is compared on the server; the browser only holds an
+ * httpOnly cookie of the form `<expiry>.<signature>`, signed with a key derived from the password.
+ * Sessions expire after SESSION_MS, and changing the password signs everyone out.
  */
 export const ADMIN_COOKIE = "admin_session"
+export const SESSION_MS = 12 * 60 * 60 * 1000
 
-function password() {
-  return process.env.ADMIN_PASSWORD || process.env.NEXT_PUBLIC_ADMIN_PASSWORD || ""
-}
+const password = () => process.env.ADMIN_PASSWORD || ""
 
-export function sessionToken() {
-  const pw = password()
-  return pw ? createHash("sha256").update(`dhruvagrawat.com:admin:${pw}`).digest("hex") : ""
+function sign(expiry: string, pw: string) {
+  return createHmac("sha256", `dhruvagrawat.com:admin:${pw}`).update(expiry).digest("hex")
 }
 
 function safeEqual(a: string, b: string) {
@@ -30,11 +27,21 @@ export function checkPassword(input: string) {
   return Boolean(pw) && safeEqual(input, pw)
 }
 
-export function isAdmin(req: NextRequest) {
-  const token = sessionToken()
-  const cookie = req.cookies.get(ADMIN_COOKIE)?.value ?? ""
-  return Boolean(token) && safeEqual(cookie, token)
+export function sessionToken(now = Date.now()) {
+  const pw = password()
+  if (!pw) return ""
+  const expiry = String(now + SESSION_MS)
+  return `${expiry}.${sign(expiry, pw)}`
 }
+
+export function verifySession(token: string, now = Date.now()) {
+  const pw = password()
+  const [expiry, sig] = token.split(".")
+  if (!pw || !expiry || !sig || !/^\d+$/.test(expiry) || Number(expiry) < now) return false
+  return safeEqual(sig, sign(expiry, pw))
+}
+
+export const isAdmin = (req: NextRequest) => verifySession(req.cookies.get(ADMIN_COOKIE)?.value ?? "")
 
 /** Returns a 401 response when the caller isn't the logged-in admin, otherwise null. */
 export function requireAdmin(req: NextRequest) {
