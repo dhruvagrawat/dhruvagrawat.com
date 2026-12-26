@@ -1,4 +1,15 @@
 import { Icons } from "@/components/icons";
+import type { ReactNode } from "react";
+
+/** Shape of an entry in DATA.hackathons (the list is empty for now, so the home section is hidden). */
+export type Hackathon = {
+  title: string
+  dates: string
+  location?: string
+  description?: string
+  image?: string
+  links?: readonly { title: string; href: string; icon?: ReactNode }[]
+}
 import {
   HomeIcon,
   NotebookPen,
@@ -287,6 +298,6 @@ export const DATA = {
 
   // Projects live in content/projects/index.ts (one list for the whole site)
 
-  hackathons: [],
+  hackathons: [] as readonly Hackathon[],
 } as const;
 

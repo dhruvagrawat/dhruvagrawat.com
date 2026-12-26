@@ -16,6 +16,7 @@ All notable changes to dhruvagrawat.com. Newest first.
 - `/time` no longer throws a hydration error: the clock renders after the page loads, with a same-sized placeholder and the page heading in the server HTML.
 - Unknown `/tools/<slug>` and `/projects/<slug>` URLs still return 404 but no longer throw a hydration error.
 - No more sideways scrolling on phones: `/` (tools and Secret Santa cards), `/projects` (lead project cards) and `/music` (DJ booth panels) were 30 to 250 px wider than a 390 px screen.
+- `tsc --noEmit` passes (21 errors before): `DATA.hackathons` has a real type, and the unused Tailwind 3 config file is gone (Tailwind 4 reads its config from CSS).
 
 ### Removed
 - Admin tabs for recipes, blogs and articles (they called `/api/recipes`, `/api/blogs` and `/api/articles`, which never existed), the "coming soon" photo and project tabs, unused `admin-tabs.tsx`, the `/seed` page and `/api/seed`, and the unused `/api/projects`, `/api/projects/[id]` and `/api/photography/[id]` routes. Those pages read from `content/`, so nothing visible changes. `/godmod` now opens straight into the music library, the only table still edited there. `GET /api/photography` stays.
