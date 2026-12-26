@@ -25,6 +25,7 @@ All notable changes to dhruvagrawat.com. Newest first.
 
 ### Added
 - Tests. `pnpm test` runs 41 Vitest unit tests: Secret Santa input checks, the draw (no one draws themselves, every arrangement possible), email HTML escaping, admin sessions, the rate limiter, the music schema, and a catalog check that imports every tool module and confirms all 532 tool pages have an implementation. `pnpm test:e2e` runs a Playwright smoke suite against a production build at 1440 px and 390 px: 14 main pages load with no errors or sideways scroll, unknown URLs 404, tool search works, four tools run end to end, and Secret Santa blocks a draw that is too small without calling the API. `pnpm typecheck` runs tsc.
+- `.env.example` listing every environment variable the code reads, what it's for and which ones are public. The package is renamed from `my-v0-project` to `dhruvagrawat-com`.
 
 ### Performance
 - The homepage no longer downloads project videos on load: 4.14 MB of video before, 0 now (55 requests at 1440 px, down from 59). Videos start loading when they scroll into view, as they already did elsewhere; posters still show immediately.
