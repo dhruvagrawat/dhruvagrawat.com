@@ -27,3 +27,7 @@ yarn-error.log*
 next-env.d.ts
 # original photos: converted by scripts/optimize-photos.py, never committed or deployed
 /photos-raw/
+
+# test output
+/test-results/
+/playwright-report/

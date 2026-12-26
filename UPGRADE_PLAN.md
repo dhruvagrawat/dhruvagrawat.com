@@ -169,9 +169,9 @@ Impact / effort / risk: H = high, M = medium, L = low.
 - [x] Found during Phase 2: fix hydration error on unknown `/tools/<slug>` and `/projects/<slug>` 404s (L / L / L)
 
 ### 2. Tests
-- [ ] Add Vitest with unit tests: Secret Santa parse and derangement, admin auth, tool catalog coverage (every slug has a spec or a link, no duplicates) (H / M / L)
-- [ ] Add a Playwright smoke suite: main pages load at 1440 and 390 with no console errors or horizontal scroll; tools search; one tool run per category; Secret Santa validation (H / M / L)
-- [ ] `pnpm test` and `pnpm test:e2e` scripts (M / L / L)
+- [x] Add Vitest with unit tests: Secret Santa parse and derangement, admin auth, tool catalog coverage (every slug has a spec or a link, no duplicates) (H / M / L)
+- [x] Add a Playwright smoke suite: main pages load at 1440 and 390 with no console errors or horizontal scroll; tools search; one tool run per category; Secret Santa validation (H / M / L)
+- [x] `pnpm test` and `pnpm test:e2e` scripts (M / L / L)
 
 ### 3. Performance and cleanup
 - [ ] Load home showcase videos when they near the viewport, not on page load (H / L / L)

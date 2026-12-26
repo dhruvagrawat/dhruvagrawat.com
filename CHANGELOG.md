@@ -18,3 +18,6 @@ All notable changes to dhruvagrawat.com. Newest first.
 
 ### Removed
 - Admin tabs for recipes, blogs and articles (they called `/api/recipes`, `/api/blogs` and `/api/articles`, which never existed), the "coming soon" photo and project tabs, unused `admin-tabs.tsx`, the `/seed` page and `/api/seed`, and the unused `/api/projects`, `/api/projects/[id]` and `/api/photography/[id]` routes. Those pages read from `content/`, so nothing visible changes. `/godmod` now opens straight into the music library, the only table still edited there. `GET /api/photography` stays.
+
+### Added
+- Tests. `pnpm test` runs 41 Vitest unit tests: Secret Santa input checks, the draw (no one draws themselves, every arrangement possible), email HTML escaping, admin sessions, the rate limiter, the music schema, and a catalog check that imports every tool module and confirms all 532 tool pages have an implementation. `pnpm test:e2e` runs a Playwright smoke suite against a production build at 1440 px and 390 px: 14 main pages load with no errors or sideways scroll, unknown URLs 404, tool search works, four tools run end to end, and Secret Santa blocks a draw that is too small without calling the API. `pnpm typecheck` runs tsc.
