@@ -10,7 +10,8 @@ import { KitRunner } from "@/components/kit/runner"
 import { ShareBar } from "@/components/kit/share"
 import { faqs, keywords, steps } from "@/lib/kit/seo"
 
-export const dynamicParams = false
+// unknown slugs fall through to notFound() below; `dynamicParams = false` made the 404 throw a hydration error
+export const dynamicParams = true
 
 export function generateStaticParams() {
   return KIT.filter((t) => !t.href).map((t) => ({ slug: t.slug }))

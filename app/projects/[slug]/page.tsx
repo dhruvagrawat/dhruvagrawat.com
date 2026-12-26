@@ -11,7 +11,8 @@ import { projectReadme } from "@/lib/readme"
 import { LoopVideo, ProjectMedia } from "@/components/project/project-media"
 import { ForkNote, ProjectButtons, ProjectMetaLine, TechList, accentStyle, categoryLabel } from "@/components/project/project-ui"
 
-export const dynamicParams = false
+// unknown slugs fall through to notFound() below; `dynamicParams = false` made the 404 throw a hydration error
+export const dynamicParams = true
 
 export function generateStaticParams() {
   return allProjects.map((p) => ({ slug: p.slug }))
