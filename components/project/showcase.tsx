@@ -27,7 +27,6 @@ export function ProjectShowcase({ projects }: { projects: ProjectMeta[] }) {
                 <LoopVideo
                   src={p.video}
                   poster={p.coverImage}
-                  eager={i < 3}
                   className="absolute inset-0 size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               ) : p.coverImage ? (

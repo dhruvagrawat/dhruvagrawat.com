@@ -29,7 +29,7 @@ export function autoplayWhenVisible(v: HTMLVideoElement, threshold = 0.25) {
 }
 
 /** A silent looping clip that only plays while it's on screen, and stays on its poster for reduced-motion users. */
-export function LoopVideo({ src, poster, className = "", eager = false }: { src: string; poster?: string; className?: string; eager?: boolean }) {
+export function LoopVideo({ src, poster, className = "" }: { src: string; poster?: string; className?: string }) {
   const ref = useRef<HTMLVideoElement>(null)
   useEffect(() => (ref.current ? autoplayWhenVisible(ref.current) : undefined), [src])
   return (
@@ -40,8 +40,9 @@ export function LoopVideo({ src, poster, className = "", eager = false }: { src:
       muted
       loop
       playsInline
-      // without a poster, load the first frame so the box isn't empty
-      preload={eager ? "auto" : poster ? "none" : "metadata"}
+      // nothing downloads until the clip scrolls into view (autoplayWhenVisible switches it to "auto");
+      // without a poster, fetch just enough for the first frame so the box isn't empty.
+      preload={poster ? "none" : "metadata"}
       aria-hidden
       className={className}
     />
@@ -66,7 +67,6 @@ export function ProjectMedia({
       <LoopVideo
         src={p.video}
         poster={p.coverImage}
-        eager={eager}
         className="size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
       />
     </div>

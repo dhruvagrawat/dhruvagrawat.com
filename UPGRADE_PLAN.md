@@ -174,7 +174,7 @@ Impact / effort / risk: H = high, M = medium, L = low.
 - [x] `pnpm test` and `pnpm test:e2e` scripts (M / L / L)
 
 ### 3. Performance and cleanup
-- [ ] Load home showcase videos when they near the viewport, not on page load (H / L / L)
+- [x] Load home showcase videos when they near the viewport, not on page load (H / L / L)
 - [x] Fix 390 px overflow on `/`, `/projects`, `/music` (H / L / L)
 - [ ] Add `eslint.config.mjs` (next core-web-vitals + TS); fix the 21 type errors; turn build checks back on (M / M / M)
 - [ ] Delete ~30 unused files and ~25 unused deps (L / L / L)
