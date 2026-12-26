@@ -165,6 +165,7 @@ Impact / effort / risk: H = high, M = medium, L = low.
 - [ ] **Needs approval:** RLS SQL for content tables (only after you confirm the live state) (H / L / M)
 - [x] Validate write-API bodies with zod (M / L / L)
 - [x] Fix the reduced-motion hydration error on `/secret-santa` (M / L / L)
+- [x] Found during Phase 2: fix hydration error on `/time` (M / L / L)
 
 ### 2. Tests
 - [ ] Add Vitest with unit tests: Secret Santa parse and derangement, admin auth, tool catalog coverage (every slug has a spec or a link, no duplicates) (H / M / L)

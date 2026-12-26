@@ -182,7 +182,7 @@ function TimeRangeBar({ rangeStart, rangeEnd, onRangeChange, hoveredHour, fmt }:
 /* ═══════════════════════════════════════════
    MAIN PAGE
 ═══════════════════════════════════════════ */
-export default function Page() {
+function WorldClock() {
     const [activeIds, setActiveIds] = useState<string[]>(DEFAULT_IDS)
     const [now, setNow] = useState(new Date())
     const [selectedDate, setSelectedDate] = useState<Date>(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()) })
@@ -529,6 +529,26 @@ export default function Page() {
                 ) : <div className="h-14" />}
             </div>
 
+        </div>
+    )
+}
+
+// The clock depends on the visitor's current time, which the server can't know when it
+// pre-renders, so the clock renders after mount and the server sends a placeholder of the same size.
+export default function Page() {
+    const [ready, setReady] = useState(false)
+    useEffect(() => setReady(true), [])
+    if (ready) return <WorldClock />
+    return (
+        <div aria-busy="true" className="flex flex-col bg-transparent text-white" style={{ height: 'calc(100vh - 4rem)', minHeight: 600 }}>
+            <div className="px-6 pt-8 pb-4">
+                <p className="text-[10px] tracking-[0.25em] uppercase text-zinc-600 mb-1">World Clock</p>
+                <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2.5">
+                    <Clock size={20} className="text-zinc-500" />
+                    Time
+                </h1>
+            </div>
+            <div className="mx-6 flex-1 animate-pulse rounded-2xl bg-white/5 motion-reduce:animate-none" />
         </div>
     )
 }

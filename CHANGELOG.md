@@ -13,6 +13,7 @@ All notable changes to dhruvagrawat.com. Newest first.
 
 ### Fixed
 - `/secret-santa` no longer throws React hydration error #418 for visitors who prefer reduced motion; the snow is hidden with CSS instead of being removed in JavaScript. The form's people limit matches the new server cap of 100.
+- `/time` no longer throws a hydration error: the clock renders after the page loads, with a same-sized placeholder and the page heading in the server HTML.
 
 ### Removed
 - Admin tabs for recipes, blogs and articles (they called `/api/recipes`, `/api/blogs` and `/api/articles`, which never existed), the "coming soon" photo and project tabs, unused `admin-tabs.tsx`, the `/seed` page and `/api/seed`, and the unused `/api/projects`, `/api/projects/[id]` and `/api/photography/[id]` routes. Those pages read from `content/`, so nothing visible changes. `/godmod` now opens straight into the music library, the only table still edited there. `GET /api/photography` stays.
