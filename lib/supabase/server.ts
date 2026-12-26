@@ -1,5 +1,12 @@
 import { createClient } from "@supabase/supabase-js"
 
-export function createServerClient() {
-  return createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_ANON_KEY!)
+/**
+ * Service-role client for server routes that write data (admin APIs only).
+ * Never import this from client components: the key bypasses row-level security.
+ */
+export function serviceClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY
+  if (!url || !key) throw new Error("Supabase is not configured (NEXT_PUBLIC_SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY).")
+  return createClient(url, key, { auth: { persistSession: false } })
 }

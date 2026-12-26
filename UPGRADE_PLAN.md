@@ -178,7 +178,7 @@ Impact / effort / risk: H = high, M = medium, L = low.
 - [x] Fix 390 px overflow on `/`, `/projects`, `/music` (H / L / L)
 - [x] Add `eslint.config.mjs` (next core-web-vitals + TS); fix the 21 type errors; turn build checks back on (M / M / M)
 - [x] Delete ~30 unused files and ~25 unused deps (L / L / L)
-- [ ] Share one Supabase server helper across API routes (L / L / L)
+- [x] Share one Supabase server helper across API routes (L / L / L)
 - [ ] `.env.example`; rename the package (L / L / L)
 
 ### 4. Design

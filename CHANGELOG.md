@@ -28,3 +28,6 @@ All notable changes to dhruvagrawat.com. Newest first.
 
 ### Performance
 - The homepage no longer downloads project videos on load: 4.14 MB of video before, 0 now (55 requests at 1440 px, down from 59). Videos start loading when they scroll into view, as they already did elsewhere; posters still show immediately.
+
+### Changed
+- Music API routes share one Supabase service client (`lib/supabase/server.ts`) that fails with a clear message when Supabase isn't configured; the old unused helper there read variable names nothing sets.
