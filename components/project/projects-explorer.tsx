@@ -119,7 +119,7 @@ export function ProjectsExplorer({ groups, details }: { groups: Group[]; details
             s.projects.length === 0 ? (
               <p className="text-muted-foreground">Nothing matches “{query}”. Try a technology like “Next.js” or “Python”.</p>
             ) : (
-              <ul className={`grid gap-x-8 gap-y-14 md:grid-cols-2 ${dense ? "lg:grid-cols-3" : ""}`}>
+              <ul className={`grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2 ${dense ? "lg:grid-cols-3" : ""}`}>
                 {s.projects.map((p, i) => (
                   <li key={p.slug} className={wide(i) ? "md:col-span-2" : ""}>
                     <ProjectCard

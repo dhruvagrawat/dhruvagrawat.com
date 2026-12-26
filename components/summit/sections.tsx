@@ -163,7 +163,7 @@ export function ToolsShelf() {
   const PER_CATEGORY = 5
   const kitCount = KIT.filter((t) => !t.href).length
   return (
-    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
       {/* looks like search, goes to the hub */}
       <Rise className="md:col-span-2 lg:col-span-3">
         <a

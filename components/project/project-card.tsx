@@ -30,7 +30,7 @@ export function ProjectCard({
   const lead = size === "lead"
   const dot = statusDot(p.status)
   return (
-    <article style={accentStyle(p)} className={`group relative ${lead ? "grid gap-6 md:grid-cols-[1.45fr_1fr] md:items-end md:gap-10" : "flex flex-col"}`}>
+    <article style={accentStyle(p)} className={`group relative ${lead ? "grid grid-cols-1 gap-6 md:grid-cols-[1.45fr_1fr] md:items-end md:gap-10" : "flex flex-col"}`}>
       <div className="relative overflow-hidden rounded-xl border bg-muted transition-[border-color] duration-500 group-hover:border-[var(--accent-project)]/60">
         <ProjectMedia p={p} eager={eager} aspect={lead ? "aspect-[16/10]" : "aspect-[16/10]"} />
         <span className="pointer-events-none absolute bottom-3 left-3 translate-y-1 rounded-md bg-black/70 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white opacity-0 backdrop-blur transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">

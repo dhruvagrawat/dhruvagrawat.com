@@ -433,7 +433,7 @@ export function DJBooth({ engine, onPad, load }: { engine: () => DJEngine | null
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-4 lg:grid-cols-[1fr_auto_1fr]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_auto_1fr]">
         <DeckPanel id="A" ui={a} color="#ff2bd6" engine={engine} update={setDeck("A")} />
 
         <section aria-label="Mixer" className="edm-panel flex flex-col items-center gap-4 p-4 sm:p-5">
