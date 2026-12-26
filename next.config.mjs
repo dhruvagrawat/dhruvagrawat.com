@@ -29,9 +29,6 @@ const securityHeaders = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   // Keep this ON. Vercel's Image Optimization is billed per source image, and this site
   // already ships pre-sized WebP files (scripts/optimize-photos.py), so it would only cost
   // money. Use plain <img> or next/image — both serve the files as-is.
@@ -62,9 +59,6 @@ const nextConfig = {
     ]
   },
 
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
 }
 
 export default nextConfig

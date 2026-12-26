@@ -50,7 +50,7 @@ export function mapper(pal: RGB[]) {
   const cache = new Int16Array(1 << 18).fill(-1)
   return (r: number, g: number, b: number) => {
     const k = ((r >> 2) << 12) | ((g >> 2) << 6) | (b >> 2)
-    let v = cache[k]
+    const v = cache[k]
     if (v >= 0) return v
     let best = 0
     let bd = Infinity

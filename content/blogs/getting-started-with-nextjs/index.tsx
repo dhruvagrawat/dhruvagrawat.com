@@ -61,7 +61,7 @@ export default async function PostsPage() {
 }`}</code>
       </pre>
 
-      <h2>When to Add "use client"</h2>
+      <h2>When to Add &ldquo;use client&rdquo;</h2>
       <p>
         Only add <code>&quot;use client&quot;</code> when you genuinely need browser APIs, event
         handlers, or stateful hooks. Keep client boundaries as deep in the tree as possible — a

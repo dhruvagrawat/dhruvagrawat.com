@@ -709,8 +709,8 @@ const svgToPng: FileSpec = {
       const doc = new DOMParser().parseFromString(txt, "image/svg+xml")
       const svg = doc.documentElement
       const vb = svg.getAttribute("viewBox")?.split(/[\s,]+/).map(Number)
-      let w = parseFloat(svg.getAttribute("width") ?? "") || vb?.[2] || 300
-      let h = parseFloat(svg.getAttribute("height") ?? "") || vb?.[3] || 150
+      const w = parseFloat(svg.getAttribute("width") ?? "") || vb?.[2] || 300
+      const h = parseFloat(svg.getAttribute("height") ?? "") || vb?.[3] || 150
       if (!svg.getAttribute("width")) {
         svg.setAttribute("width", String(w))
         svg.setAttribute("height", String(h))

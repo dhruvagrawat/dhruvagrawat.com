@@ -735,6 +735,8 @@ export default function RetroSite() {
                         </li>
                       ))}
                       <li>
+                        {/* full page load on purpose: leaves the retro styles behind */}
+                        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
                         <a href="/">dhruvagrawat.com (2026 edition)</a> - the boring modern version
                       </li>
                     </ul>

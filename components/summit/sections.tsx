@@ -2,6 +2,7 @@
 
 import { useRef } from "react"
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion"
+import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { DATA } from "@/data/resume"
 import { TOOLS } from "@/lib/tools"
@@ -32,12 +33,12 @@ export function TrailGallery() {
           When I&apos;m not <span className="italic">shipping</span>, I&apos;m walking uphill.
         </h2>
         <div className="flex flex-wrap gap-5">
-          <a href="/travel" className="group inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+          <Link href="/travel" className="group inline-flex items-center gap-1.5 text-sm font-medium text-primary">
             Travel journal &amp; globe <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </a>
-          <a href="/photography" className="group inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+          </Link>
+          <Link href="/photography" className="group inline-flex items-center gap-1.5 text-sm font-medium text-primary">
             All photographs <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -166,7 +167,7 @@ export function ToolsShelf() {
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
       {/* looks like search, goes to the hub */}
       <Rise className="md:col-span-2 lg:col-span-3">
-        <a
+        <Link
           href="/tools"
           className="group flex items-center gap-4 rounded-2xl border bg-card px-5 py-4 shadow-[0_18px_40px_-32px_rgba(0,0,0,0.5)] transition-colors hover:border-primary/40"
         >
@@ -180,7 +181,7 @@ export function ToolsShelf() {
           <span className="hidden items-center gap-1 rounded-full bg-foreground px-4 py-1.5 text-sm font-medium text-background sm:inline-flex">
             Open tools <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </span>
-        </a>
+        </Link>
       </Rise>
 
       {/* seasonal pick */}
@@ -231,9 +232,9 @@ export function ToolsShelf() {
                 })}
               </ul>
               {tools.length > PER_CATEGORY && (
-                <a href="/tools" className="mt-2 inline-block text-sm text-muted-foreground hover:text-primary">
+                <Link href="/tools" className="mt-2 inline-block text-sm text-muted-foreground hover:text-primary">
                   +{tools.length - PER_CATEGORY} more
-                </a>
+                </Link>
               )}
             </section>
           </Rise>

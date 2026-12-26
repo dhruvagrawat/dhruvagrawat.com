@@ -45,7 +45,7 @@ const D = (s: string) => {
   return d
 }
 function ymd(a: Date, b: Date) {
-  let [s, e] = a <= b ? [a, b] : [b, a]
+  const [s, e] = a <= b ? [a, b] : [b, a]
   let y = e.getFullYear() - s.getFullYear()
   let m = e.getMonth() - s.getMonth()
   let d = e.getDate() - s.getDate()
@@ -573,7 +573,7 @@ function Countdown({ mode }: { mode: "timer" | "countdown" | "pomodoro" }) {
             </div>
           ))}
         </div>
-        {ms <= 0 && <p className="mt-6 text-center text-lg font-medium">🎉 It's time!</p>}
+        {ms <= 0 && <p className="mt-6 text-center text-lg font-medium">🎉 It&apos;s time!</p>}
       </Panel>
     )
   }

@@ -119,7 +119,8 @@ function card(c: CardCfg): CanvasSpec {
   }
 }
 function drawCard(ctx: CanvasRenderingContext2D, W: number, H: number, o: Vals, img?: HTMLImageElement) {
-  let [b1, b2, fg, ac] = THEMES[o.theme] ?? THEMES.cream
+  const [b1, b2, fg0, ac] = THEMES[o.theme] ?? THEMES.cream
+  let fg = fg0
   const g = ctx.createLinearGradient(0, 0, W, H)
   g.addColorStop(0, b1)
   g.addColorStop(1, b2)

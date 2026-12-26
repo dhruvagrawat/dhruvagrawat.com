@@ -17,6 +17,7 @@ All notable changes to dhruvagrawat.com. Newest first.
 - Unknown `/tools/<slug>` and `/projects/<slug>` URLs still return 404 but no longer throw a hydration error.
 - No more sideways scrolling on phones: `/` (tools and Secret Santa cards), `/projects` (lead project cards) and `/music` (DJ booth panels) were 30 to 250 px wider than a 390 px screen.
 - `tsc --noEmit` passes (21 errors before): `DATA.hackathons` has a real type, and the unused Tailwind 3 config file is gone (Tailwind 4 reads its config from CSS).
+- `pnpm lint` works again (it crashed with no config): ESLint 9 with the Next.js core-web-vitals and TypeScript rules, 0 errors (90 on first run). Production builds now fail on type or lint errors instead of skipping both. Fixed along the way: four internal links that forced full page reloads now use client navigation, unescaped quotes in JSX, and `let` that should be `const`.
 
 ### Removed
 - Admin tabs for recipes, blogs and articles (they called `/api/recipes`, `/api/blogs` and `/api/articles`, which never existed), the "coming soon" photo and project tabs, unused `admin-tabs.tsx`, the `/seed` page and `/api/seed`, and the unused `/api/projects`, `/api/projects/[id]` and `/api/photography/[id]` routes. Those pages read from `content/`, so nothing visible changes. `/godmod` now opens straight into the music library, the only table still edited there. `GET /api/photography` stays.

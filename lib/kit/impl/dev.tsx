@@ -295,7 +295,8 @@ function cronField(f: string, min: number, max: number, names?: string[]) {
     names?.forEach((n, i) => n && (p = p.replace(n.toUpperCase(), String(i))))
     const [range, stepS] = p.split("/")
     const step = stepS ? Number(stepS) : 1
-    let [a, b] = range === "*" ? [min, max] : range.split("-").map(Number)
+    const [a, end] = range === "*" ? [min, max] : range.split("-").map(Number)
+    let b = end
     if (b === undefined) b = stepS ? max : a
     if ([a, b, step].some((x) => Number.isNaN(x)) || a < min || b > max + (max === 6 ? 1 : 0) || step < 1) throw new Error(`Bad cron field "${part}"`)
     for (let i = a; i <= b; i += step) set.add(max === 6 && i === 7 ? 0 : i)
